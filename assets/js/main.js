@@ -178,7 +178,7 @@
     });
 
     // Spotlight cards
-    $$(".spotlight").forEach((el) => el.addEventListener("pointermove", (e) => {
+    $$(".spotlight, .bento__card").forEach((el) => el.addEventListener("pointermove", (e) => {
       const r = el.getBoundingClientRect();
       el.style.setProperty("--mx", `${e.clientX - r.left}px`);
       el.style.setProperty("--my", `${e.clientY - r.top}px`);
@@ -220,6 +220,7 @@
     $$(".scrub-text .w").forEach((w) => (w.style.opacity = 1));
     $$("[data-count]").forEach((el) => (el.textContent = el.dataset.count));
     $$(".step").forEach((s) => s.classList.add("is-active"));
+    $$(".checks li").forEach((li) => li.classList.add("is-done"));
     const line = $(".steps__line span"); if (line) line.style.transform = "scaleY(1)";
   };
 
@@ -317,17 +318,30 @@
     gsap.fromTo(".sheet", { scale: .94 }, { scale: 1, ease: "none", scrollTrigger: { trigger: ".sheet", start: "top bottom", end: "top 25%", scrub: true } });
     gsap.to(".hero__inner", { scale: .94, ease: "none", scrollTrigger: { trigger: ".hero", start: "center top", end: "bottom top", scrub: true } });
 
-    // Services: stacking cards — earlier cards shrink and dim as the next one lands on top
-    const cards = $$(".services .svc");
-    cards.forEach((card, i) => {
-      gsap.from(card, { y: 120, opacity: 0, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: card, start: "top 92%" } });
-      const next = cards[i + 1];
-      if (!next) return;
-      gsap.to(card, {
-        scale: 0.92 + i * 0.02, filter: "brightness(.82)", ease: "none",
-        scrollTrigger: { trigger: next, start: "top 85%", end: "top 25%", scrub: true },
-      });
+    // Services bento: cards rise in, then each mini-illustration plays
+    ScrollTrigger.batch(".bento__card", {
+      start: "top 88%",
+      onEnter: (els) => gsap.fromTo(els, { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, stagger: .12, ease: "expo.out" }),
     });
+    // Website card: the page "builds" block by block
+    gsap.from(".browser .bw", { y: 24, opacity: 0, duration: .8, stagger: .12, ease: "power3.out",
+      scrollTrigger: { trigger: ".browser", start: "top 85%" } });
+    gsap.from(".browser__call", { scale: .6, opacity: 0, duration: .8, ease: "back.out(1.8)", delay: .2,
+      scrollTrigger: { trigger: ".browser", start: "top 70%" } });
+    // SEO card: the calls line draws upward
+    const line = $(".chart__line");
+    if (line) {
+      const len = line.getTotalLength();
+      gsap.set(line, { strokeDasharray: len, strokeDashoffset: len });
+      const tl = gsap.timeline({ scrollTrigger: { trigger: ".chart", start: "top 85%" } });
+      tl.to(line, { strokeDashoffset: 0, duration: 1.8, ease: "power2.inOut" })
+        .from(".chart__area", { opacity: 0, duration: 1 }, "<.6")
+        .from(".chart__dot", { scale: 0, transformOrigin: "center", duration: .6, ease: "back.out(3)" }, "-=.3");
+    }
+    // Care card: checklist ticks one by one
+    const checks = $$(".checks li");
+    ScrollTrigger.create({ trigger: ".checks", start: "top 85%", once: true,
+      onEnter: () => checks.forEach((li, i) => setTimeout(() => li.classList.add("is-done"), 300 + i * 260)) });
 
     // Giant type rows slide in opposite directions with scroll (+ skew on fast scroll)
     const rows = $$(".bigtype__row");
@@ -355,12 +369,6 @@
 
     // CTA rings scale with scroll
     gsap.from(".cta__rings", { scale: .6, ease: "none", scrollTrigger: { trigger: ".cta", start: "top bottom", end: "center center", scrub: true } });
-
-    // Marquee speeds with scroll velocity
-    const track = $(".marquee__track");
-    if (track) ScrollTrigger.create({
-      onUpdate: (self) => { const v = Math.min(Math.abs(self.getVelocity()) / 1200, 3); track.style.animationDuration = `${30 / (1 + v)}s`; },
-    });
 
     // Start
     const start = () => { hideLoader(); setTimeout(() => intro.play(), 250); };

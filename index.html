@@ -155,10 +155,14 @@
       </div>
     </section>
 
-    <!-- SOUND FAMILIAR -->
+    <!-- SOUND FAMILIAR (the problems plumbers recognise) -->
     <section class="section pains light sheet" id="problems">
       <div class="container">
-        <p class="eyebrow reveal-up"><span class="dot"></span> Sound familiar?</p>
+        <div class="pains__head">
+          <p class="eyebrow reveal-up"><span class="dot"></span> The problem</p>
+          <h2 class="h2 split">Sound familiar?</h2>
+          <p class="pains__intro reveal-up">Three things we hear from plumbers almost every week.</p>
+        </div>
         <div class="pains__grid">
           <article class="pain reveal-card">
             <span class="pain__num">01</span>
@@ -177,45 +181,79 @@
       </div>
     </section>
 
-    <!-- WHAT WE DO -->
+    <!-- WHAT WE DO — bento grid with live mini-illustrations -->
     <section class="section services light" id="services">
       <div class="container">
-        <div class="section__head">
-          <p class="eyebrow reveal-up"><span class="dot"></span> What we do</p>
-          <h2 class="h2 split">Three ways we put your phone to work.</h2>
+        <div class="section__head services__head">
+          <div>
+            <p class="eyebrow reveal-up"><span class="dot"></span> What we do</p>
+            <h2 class="h2 split">Three ways we put your phone to work.</h2>
+          </div>
+          <a href="contact/" class="btn btn--flame magnetic reveal-up">Get a free audit <span class="btn__arrow">→</span></a>
         </div>
-        <div class="services__grid">
-          <a href="plumber-website-design/" data-cursor="View" class="svc svc--white spotlight">
-            <span class="svc__big" aria-hidden="true">01</span>
-            <div class="svc__icon">
-              <svg viewBox="0 0 48 48" width="40" height="40"><rect x="6" y="9" width="36" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M18 41h12M24 35v6" stroke="currentColor" stroke-width="2.4"/><path d="M13 18h14M13 24h9" stroke="var(--flame)" stroke-width="2.4" stroke-linecap="round"/></svg>
+
+        <div class="bento">
+          <!-- 1. Website design: big card -->
+          <a href="plumber-website-design/" data-cursor="View" class="bento__card bento__card--web reveal-card">
+            <div class="bento__copy">
+              <span class="svc__tag">Live in 7–10 days</span>
+              <h3>Plumber Website Design</h3>
+              <p>A fast, mobile-first WordPress site with click-to-call on every page, a quote form, service pages (blocked drains, hot water, burst pipes, gas fitting), suburb pages and a reviews section.</p>
+              <span class="svc__link">Explore website design <span>→</span></span>
             </div>
-            <span class="svc__tag">Live in 7–10 days</span>
-            <h3>Plumber Website Design</h3>
-            <p>A fast, mobile-first WordPress site with click-to-call on every page, a quote form, service pages (blocked drains, hot water, burst pipes, gas fitting), suburb pages and a reviews section.</p>
-            <span class="svc__link">Explore website design <span>→</span></span>
+            <div class="browser" aria-hidden="true">
+              <div class="browser__bar"><i></i><i></i><i></i><span>yourplumbing.com.au</span></div>
+              <div class="browser__body">
+                <div class="bw bw--nav"><b></b><em>Call now</em></div>
+                <div class="bw bw--hero"><b></b><b></b><span class="bw__btn">Get a quote</span></div>
+                <div class="bw bw--chips">
+                  <span>Blocked drains</span><span>Hot water</span><span>Burst pipes</span><span>Gas fitting</span>
+                </div>
+                <div class="bw bw--cards"><i></i><i></i><i></i></div>
+                <div class="bw bw--review"><span class="stars">★★★★★</span><b></b></div>
+              </div>
+              <div class="browser__call">📞 Click-to-call on every page</div>
+            </div>
           </a>
-          <a href="local-seo-for-plumbers/" data-cursor="View" class="svc svc--navy spotlight">
-            <span class="svc__big" aria-hidden="true">02</span>
-            <div class="svc__icon">
-              <svg viewBox="0 0 48 48" width="40" height="40"><path d="M24 43s-13-12.5-13-23a13 13 0 0 1 26 0c0 10.5-13 23-13 23Z" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="24" cy="20" r="5" fill="none" stroke="var(--flame)" stroke-width="2.4"/></svg>
+
+          <!-- 2. Local SEO -->
+          <a href="local-seo-for-plumbers/" data-cursor="View" class="bento__card bento__card--seo reveal-card">
+            <div class="bento__copy">
+              <span class="svc__tag">Calls, not vanity rankings</span>
+              <h3>Local SEO for Plumbers</h3>
+              <p>Google Business Profile setup and optimisation, service + suburb pages, a simple system to collect more Google reviews, and a monthly report in calls, not vanity rankings.</p>
+              <span class="svc__link">Explore local SEO <span>→</span></span>
             </div>
-            <span class="svc__tag">Calls, not vanity rankings</span>
-            <h3>Local SEO for Plumbers</h3>
-            <p>Google Business Profile setup and optimisation, service + suburb pages, a simple system to collect more Google reviews, and a monthly report in calls, not vanity rankings.</p>
-            <span class="svc__link">Explore local SEO <span>→</span></span>
+            <div class="chart" aria-hidden="true">
+              <div class="chart__head"><span>Calls from Google</span><em>Monthly report</em></div>
+              <svg viewBox="0 0 300 110" preserveAspectRatio="none">
+                <defs><linearGradient id="cg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fb4c2f" stop-opacity=".35"/><stop offset="1" stop-color="#fb4c2f" stop-opacity="0"/></linearGradient></defs>
+                <path class="chart__area" d="M0 95 C40 92 60 88 90 80 S150 70 180 55 S240 30 300 12 L300 110 L0 110Z" fill="url(#cg)"/>
+                <path class="chart__line" d="M0 95 C40 92 60 88 90 80 S150 70 180 55 S240 30 300 12" fill="none" stroke="#fb4c2f" stroke-width="3" stroke-linecap="round"/>
+                <circle class="chart__dot" cx="300" cy="12" r="5" fill="#fb4c2f"/>
+              </svg>
+              <div class="chart__months"><span>M1</span><span>M2</span><span>M3</span><span>M4</span><span>M5</span><span>M6</span></div>
+            </div>
           </a>
-          <a href="contact/" data-cursor="View" class="svc svc--flame spotlight">
-            <span class="svc__big" aria-hidden="true">03</span>
-            <div class="svc__icon">
-              <svg viewBox="0 0 48 48" width="40" height="40"><path d="M24 5l15 6v11c0 10-6.5 17.5-15 21-8.5-3.5-15-11-15-21V11l15-6Z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M17 24l5 5 9-10" fill="none" stroke="var(--flame)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+          <!-- 3. Care plan -->
+          <a href="contact/" data-cursor="View" class="bento__card bento__card--care reveal-card">
+            <div class="bento__copy">
+              <span class="svc__tag">You run jobs</span>
+              <h3>Care Plan</h3>
+              <p>Updates, backups, security checks, small content changes and the monthly calls report. You run jobs; we run the website.</p>
+              <span class="svc__link">Ask about the Care Plan <span>→</span></span>
             </div>
-            <span class="svc__tag">You run jobs</span>
-            <h3>Care Plan</h3>
-            <p>Updates, backups, security checks, small content changes and the monthly calls report. You run jobs; we run the website.</p>
-            <span class="svc__link">Ask about the Care Plan <span>→</span></span>
+            <ul class="checks" aria-hidden="true">
+              <li><i></i>Updates</li>
+              <li><i></i>Backups</li>
+              <li><i></i>Security checks</li>
+              <li><i></i>Content changes</li>
+              <li><i></i>Monthly calls report</li>
+            </ul>
           </a>
         </div>
+        <p class="bento__note">Visuals are illustrative.</p>
       </div>
     </section>
 
