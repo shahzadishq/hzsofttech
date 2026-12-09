@@ -332,8 +332,6 @@
       gsap.from(s, { x: 60, opacity: 0, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: s, start: "top 85%" } });
     });
 
-    // Light sheet slides up over the hero and settles to full width
-    gsap.fromTo(".sheet", { scale: .94 }, { scale: 1, ease: "none", scrollTrigger: { trigger: ".sheet", start: "top bottom", end: "top 25%", scrub: true } });
     gsap.to(".hero__inner", { scale: .94, ease: "none", scrollTrigger: { trigger: ".hero", start: "center top", end: "bottom top", scrub: true } });
 
     // Services bento: cards rise in, then each mini-illustration plays
@@ -371,6 +369,12 @@
       const skewTo = gsap.quickTo(rows, "skewX", { duration: .5, ease: "power3" });
       ScrollTrigger.create({ trigger: ".bigtype", start: "top bottom", end: "bottom top", onUpdate: (self) => skewTo(gsap.utils.clamp(-8, 8, self.getVelocity() / -300)) });
     }
+
+    // Why table: rows slide in one by one, ticks pop
+    gsap.from(".why__row:not(.why__row--head)", { x: 40, opacity: 0, duration: .9, stagger: .09, ease: "expo.out",
+      scrollTrigger: { trigger: ".why__table", start: "top 78%" } });
+    gsap.from(".why__row i.y", { scale: 0, duration: .6, stagger: .09, ease: "back.out(3)", delay: .3,
+      scrollTrigger: { trigger: ".why__table", start: "top 78%" } });
 
     // Packages card opens from a clipped window
     gsap.fromTo(".pkg", { clipPath: "inset(10% 8% 10% 8% round 48px)", scale: .96 }, {

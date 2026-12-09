@@ -389,9 +389,9 @@ html:not(.js) .loader, .loader.is-done { opacity: 0; visibility: hidden; transit
 .light .dark .h2 { color: #fff; }
 
 /* Sheet: light section slides over the dark hero with rounded top */
-.sheet { border-radius: 48px 48px 0 0; margin-top: -48px; z-index: 2; transform-origin: 50% 0; }
-.sheet-dark { background: var(--ink); border-radius: 48px 48px 0 0; margin-top: -48px; z-index: 2; position: relative; }
-.hero { padding-bottom: 48px; }
+.sheet { position: relative; z-index: 2; }
+.sheet-dark { background: var(--ink); position: relative; z-index: 2; }
+.hero { padding-bottom: 0; }
 
 /* ---------- Pains header ---------- */
 .pains__head { display: grid; justify-items: start; margin-bottom: 50px; }
@@ -649,6 +649,52 @@ html:not(.js) .checks i { background: #fff; } html:not(.js) .checks i::after { t
   .about__badge { left: -8px; }
 }
 
+/* ---------- Why choose us ---------- */
+.why { background: radial-gradient(800px 500px at 0% 100%, rgba(251,76,47,.14), transparent 60%), linear-gradient(170deg, #121a45, var(--ink)); }
+.why__head { display: grid; grid-template-columns: 1.1fr .9fr; gap: 50px; align-items: end; margin-bottom: 56px; }
+.why__intro { color: var(--muted); font-size: 1.08rem; }
+.why__table { border-radius: 28px; border: 1px solid var(--line); background: rgba(255,255,255,.025); overflow: hidden; position: relative; }
+.why__table::before { /* highlighted HZ column */
+  content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 40%;
+  background: linear-gradient(180deg, rgba(251,76,47,.16), rgba(251,76,47,.05)); border-left: 1px solid rgba(251,76,47,.35); pointer-events: none;
+}
+.why__row { position: relative; display: grid; grid-template-columns: 20% 40% 40%; align-items: center; border-top: 1px solid var(--line); }
+.why__row:first-child { border-top: 0; }
+.why__row > * { padding: 22px 28px; display: flex; align-items: center; gap: 12px; }
+.why__row b { font-family: var(--display); font-size: 1.05rem; }
+.why__row span { color: var(--muted); }
+.why__row .why__us { color: #fff; font-weight: 600; }
+.why__row--head > * { padding-block: 26px; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.why__row--head img { height: 44px; width: auto; }
+.why__row i { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: .8rem; font-weight: 800; }
+.why__row i.x { background: rgba(255,255,255,.06); color: #8a90ad; }
+.why__row i.x::before { content: "✕"; }
+.why__row i.y { background: var(--flame); color: #fff; box-shadow: 0 0 18px rgba(251,76,47,.5); }
+.why__row i.y::before { content: "✓"; }
+.why__row:not(.why__row--head):hover { background: rgba(255,255,255,.03); }
+.why__cta { margin-top: 44px; display: flex; align-items: center; gap: 22px; flex-wrap: wrap; color: var(--muted); }
+
+/* ---------- Testimonials (own section) ---------- */
+.testimonials__head { margin-bottom: 50px; }
+.testimonials .testis { margin-top: 0; }
+.testimonials .testi { border: 1px solid var(--line); box-shadow: 0 30px 60px -40px rgba(29,38,81,.45); }
+.testimonials .testi--navy { border: 0; }
+
+@media (max-width: 900px) {
+  .why__head { grid-template-columns: 1fr; gap: 18px; }
+  .why__table::before { display: none; }
+  .why__row { grid-template-columns: 1fr 1fr; }
+  .why__row b { grid-column: 1 / -1; padding-bottom: 0; }
+  .why__row > * { padding: 14px 18px; }
+  .why__row .why__us { background: rgba(251,76,47,.1); }
+  .why__row--head b, .why__row--head span:first-child { display: none; }
+}
+@media (max-width: 560px) {
+  .why__row { grid-template-columns: 1fr; }
+  .why__row--head { display: none; }
+  .why__row > span:not(.why__us) { padding-top: 6px; padding-bottom: 6px; }
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1080px) {
   .bento__card--web { flex-direction: column; align-items: stretch; gap: 26px; }
@@ -672,7 +718,6 @@ html:not(.js) .checks i { background: #fff; } html:not(.js) .checks i::after { t
   .bento__card--web, .bento__card--seo, .bento__card--care { grid-column: 1 / -1; grid-row: auto; }
   .bento__card--care { flex-direction: column; align-items: stretch; }
   .checks { width: 100%; }
-  .sheet, .sheet-dark { border-radius: 32px 32px 0 0; margin-top: -32px; }
   .footer__inner { grid-template-columns: 1fr 1fr; }
   .footer__brand { grid-column: 1 / -1; }
 }
