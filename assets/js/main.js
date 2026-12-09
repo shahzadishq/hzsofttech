@@ -145,6 +145,28 @@
     window.addEventListener("pointermove", (e) => { tx = e.clientX; ty = e.clientY; }, { passive: true });
     (function loop() { gx += (tx - gx) * 0.12; gy += (ty - gy) * 0.12; if (glow) glow.style.transform = `translate(${gx - 260}px, ${gy - 260}px)`; requestAnimationFrame(loop); })();
 
+    // Custom cursor: dot follows instantly, ring trails; grows on links, labels on cards
+    const cur = $(".cursor"), dot = $(".cursor__dot"), ring = $(".cursor__ring"), label = $(".cursor__ring em");
+    if (cur) {
+      document.documentElement.classList.add("has-cursor");
+      let rx = innerWidth / 2, ry = innerHeight / 2;
+      window.addEventListener("pointermove", (e) => { dot.style.left = e.clientX + "px"; dot.style.top = e.clientY + "px"; }, { passive: true });
+      (function ringLoop() {
+        rx += (tx - rx) * 0.18; ry += (ty - ry) * 0.18;
+        ring.style.left = rx + "px"; ring.style.top = ry + "px";
+        requestAnimationFrame(ringLoop);
+      })();
+      document.addEventListener("pointerover", (e) => {
+        const v = e.target.closest("[data-cursor]");
+        const l = e.target.closest("a, button, summary");
+        cur.classList.toggle("is-view", !!v);
+        cur.classList.toggle("is-link", !v && !!l);
+        if (v) label.textContent = v.dataset.cursor;
+      });
+      document.addEventListener("pointerleave", () => (cur.style.opacity = 0));
+      document.addEventListener("pointerenter", () => (cur.style.opacity = 1));
+    }
+
     // Magnetic buttons
     $$(".magnetic").forEach((el) => {
       el.addEventListener("pointermove", (e) => {
@@ -290,6 +312,43 @@
       ScrollTrigger.create({ trigger: s, start: "top 62%", onEnter: () => s.classList.add("is-active"), onLeaveBack: () => s.classList.remove("is-active") });
       gsap.from(s, { x: 60, opacity: 0, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: s, start: "top 85%" } });
     });
+
+    // Light sheet slides up over the hero and settles to full width
+    gsap.fromTo(".sheet", { scale: .94 }, { scale: 1, ease: "none", scrollTrigger: { trigger: ".sheet", start: "top bottom", end: "top 25%", scrub: true } });
+    gsap.to(".hero__inner", { scale: .94, ease: "none", scrollTrigger: { trigger: ".hero", start: "center top", end: "bottom top", scrub: true } });
+
+    // Services: stacking cards — earlier cards shrink and dim as the next one lands on top
+    const cards = $$(".services .svc");
+    cards.forEach((card, i) => {
+      gsap.from(card, { y: 120, opacity: 0, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: card, start: "top 92%" } });
+      const next = cards[i + 1];
+      if (!next) return;
+      gsap.to(card, {
+        scale: 0.92 + i * 0.02, filter: "brightness(.82)", ease: "none",
+        scrollTrigger: { trigger: next, start: "top 85%", end: "top 25%", scrub: true },
+      });
+    });
+
+    // Giant type rows slide in opposite directions with scroll (+ skew on fast scroll)
+    const rows = $$(".bigtype__row");
+    rows.forEach((row) => {
+      const dir = +row.dataset.dir;
+      gsap.fromTo(row, { xPercent: dir > 0 ? -25 : 0 }, { xPercent: dir > 0 ? 0 : -25, ease: "none", scrollTrigger: { trigger: ".bigtype", start: "top bottom", end: "bottom top", scrub: .6 } });
+    });
+    if (rows.length) {
+      const skewTo = gsap.quickTo(rows, "skewX", { duration: .5, ease: "power3" });
+      ScrollTrigger.create({ trigger: ".bigtype", start: "top bottom", end: "bottom top", onUpdate: (self) => skewTo(gsap.utils.clamp(-8, 8, self.getVelocity() / -300)) });
+    }
+
+    // Packages card opens from a clipped window
+    gsap.fromTo(".pkg", { clipPath: "inset(10% 8% 10% 8% round 48px)", scale: .96 }, {
+      clipPath: "inset(0% 0% 0% 0% round 32px)", scale: 1, ease: "none",
+      scrollTrigger: { trigger: ".pkg", start: "top 95%", end: "top 35%", scrub: true },
+    });
+    gsap.from(".pkg > *:not(.pkg__glow)", { y: 30, opacity: 0, stagger: .08, duration: 1, ease: "expo.out", scrollTrigger: { trigger: ".pkg", start: "top 60%" } });
+
+    // Stats: numbers rise in from below
+    gsap.from(".stat", { y: 50, opacity: 0, stagger: .1, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: ".stats", start: "top 80%" } });
 
     // Packages glow breathes as it enters
     gsap.from(".pkg__glow", { scale: .4, opacity: 0, ease: "none", scrollTrigger: { trigger: ".pkg", start: "top 90%", end: "top 30%", scrub: true } });

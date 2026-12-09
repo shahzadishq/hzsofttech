@@ -20,6 +20,16 @@
   --container: 1240px;
 }
 
+/* Theme scopes: components read these vars, so a section flips by class */
+.light {
+  --text: #141a3d; --muted: #5d6488; --line: rgba(29, 38, 81, .1); --card: #ffffff;
+  --bg: #f7f5f0; background: var(--bg); color: var(--text);
+}
+.dark {
+  --text: #f3f4fa; --muted: #a7aed0; --line: rgba(255, 255, 255, .1); --card: rgba(255, 255, 255, .04);
+  color: var(--text);
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
@@ -369,6 +379,71 @@ html:not(.js) .loader, .loader.is-done { opacity: 0; visibility: hidden; transit
 .split .word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
 .split .word > span { display: inline-block; will-change: transform; }
 
+/* ---------- Light-section polish ---------- */
+.light .pain { box-shadow: 0 1px 0 rgba(29,38,81,.04), 0 24px 50px -30px rgba(29,38,81,.25); }
+.light .step, .light .qa { background: #fff; box-shadow: 0 20px 40px -32px rgba(29,38,81,.3); }
+.light .step__num { background: var(--bg); }
+.light .qa[open] { background: #fff; }
+.light .eyebrow .dot { box-shadow: 0 0 0 4px rgba(251,76,47,.15); }
+.light .h2 { color: var(--navy); }
+.light .dark .h2 { color: #fff; }
+
+/* Sheet: light section slides over the dark hero with rounded top */
+.sheet { border-radius: 48px 48px 0 0; margin-top: -48px; z-index: 2; transform-origin: 50% 0; }
+.sheet-dark { background: var(--ink); border-radius: 48px 48px 0 0; margin-top: -48px; z-index: 2; position: relative; }
+.hero { padding-bottom: 48px; }
+
+/* ---------- Services: stacking cards ---------- */
+.services__grid { grid-template-columns: 1fr; gap: 0; }
+.services .svc {
+  position: sticky; top: 110px; min-height: 420px; margin-bottom: 28px; padding: 48px 56px;
+  display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto 1fr auto; column-gap: 48px; row-gap: 14px;
+  border: 1px solid var(--line); box-shadow: 0 40px 80px -40px rgba(29,38,81,.45); transform-origin: 50% 0;
+}
+.services .svc:nth-child(2) { top: 130px; }
+.services .svc:nth-child(3) { top: 150px; }
+.svc .svc__icon { grid-row: 1 / 5; margin: 0; width: 96px; height: 96px; border-radius: 26px; }
+.svc .svc__icon svg { width: 52px; height: 52px; }
+.svc h3 { font-size: clamp(2rem, 3.6vw, 3.2rem); }
+.svc p { max-width: 54ch; font-size: 1.08rem; }
+.svc__big { position: absolute; right: 40px; bottom: -30px; font-family: var(--display); font-weight: 800; font-size: 13rem; line-height: 1; letter-spacing: -.05em; opacity: .07; pointer-events: none; }
+.svc--white { background: #fff; color: var(--navy); }
+.svc--white p { color: #5d6488; }
+.svc--white .svc__icon { color: #fff; }
+.svc--navy { background: linear-gradient(150deg, #27326a, #121942); color: #fff; border-color: rgba(255,255,255,.08); }
+.svc--navy p { color: #b9bfe0; }
+.svc--flame { background: linear-gradient(140deg, #fb4c2f, #ff8a3d); color: #fff; border-color: transparent; }
+.svc--flame p { color: rgba(255,255,255,.88); }
+.svc--flame .svc__tag { background: rgba(255,255,255,.18); color: #fff; }
+.svc--flame .svc__icon { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.25); }
+.svc--flame .svc__icon svg * { stroke: #fff; }
+.svc--flame .svc__link span { color: #fff; }
+.svc--flame::before { background: radial-gradient(420px circle at var(--mx) var(--my), rgba(255,255,255,.22), transparent 45%) !important; }
+.services .svc:hover { transform: none; }
+
+/* ---------- Big scroll type ---------- */
+.bigtype { padding: 40px 0 120px; overflow: hidden; }
+.bigtype__row { display: flex; gap: 40px; width: max-content; font-family: var(--display); font-weight: 800; font-size: clamp(3.5rem, 10vw, 9.5rem); line-height: 1.05; letter-spacing: -.04em; color: var(--navy); white-space: nowrap; will-change: transform; }
+.bigtype__row i { font-style: normal; color: var(--flame); font-size: .5em; align-self: center; }
+.bigtype__row .o { color: transparent; -webkit-text-stroke: 2px var(--navy); }
+.bigtype__row + .bigtype__row { margin-left: -30vw; }
+.stats { background: linear-gradient(160deg, #1d2651, #0c1130) !important; border: 0; }
+
+/* ---------- Custom cursor ---------- */
+.cursor { position: fixed; left: 0; top: 0; z-index: 200; pointer-events: none; display: none; }
+.cursor__dot, .cursor__ring { position: fixed; left: 0; top: 0; border-radius: 50%; transform: translate(-50%, -50%); }
+.cursor__dot { width: 8px; height: 8px; background: var(--flame); }
+.cursor__ring {
+  width: 40px; height: 40px; border: 1.5px solid rgba(251, 76, 47, .7); display: grid; place-items: center;
+  transition: width .35s var(--ease), height .35s var(--ease), background .35s, border-color .35s;
+}
+.cursor__ring em { font-style: normal; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #fff; opacity: 0; transition: opacity .2s; }
+.cursor.is-link .cursor__ring { width: 64px; height: 64px; background: rgba(251, 76, 47, .12); }
+.cursor.is-view .cursor__ring { width: 96px; height: 96px; background: var(--flame); border-color: var(--flame); }
+.cursor.is-view .cursor__ring em { opacity: 1; }
+.cursor.is-view .cursor__dot { opacity: 0; }
+@media (hover: hover) and (pointer: fine) { .has-cursor .cursor { display: block; } .has-cursor, .has-cursor a, .has-cursor button, .has-cursor summary { cursor: none; } }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1080px) {
   .hero__inner { grid-template-columns: 1fr; gap: 30px; }
@@ -384,7 +459,11 @@ html:not(.js) .loader, .loader.is-done { opacity: 0; visibility: hidden; transit
   .nav__links, .nav__cta { display: none; }
   .nav__burger { display: block; }
   .pains__grid, .services__grid { grid-template-columns: 1fr; }
-  .svc { min-height: 0; }
+  .services .svc { min-height: 0; padding: 34px 28px; grid-template-columns: 1fr; top: 90px; }
+  .services .svc:nth-child(2) { top: 104px; } .services .svc:nth-child(3) { top: 118px; }
+  .svc .svc__icon { grid-row: auto; width: 68px; height: 68px; }
+  .svc__big { font-size: 8rem; right: 20px; }
+  .sheet, .sheet-dark { border-radius: 32px 32px 0 0; margin-top: -32px; }
   .footer__inner { grid-template-columns: 1fr 1fr; }
   .footer__brand { grid-column: 1 / -1; }
 }

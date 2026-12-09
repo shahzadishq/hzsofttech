@@ -41,6 +41,7 @@
   </div>
 
   <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"><em>View</em></span></div>
   <div class="scroll-progress" aria-hidden="true"><span></span></div>
 
   <!-- Header -->
@@ -155,7 +156,7 @@
     </section>
 
     <!-- SOUND FAMILIAR -->
-    <section class="section pains" id="problems">
+    <section class="section pains light sheet" id="problems">
       <div class="container">
         <p class="eyebrow reveal-up"><span class="dot"></span> Sound familiar?</p>
         <div class="pains__grid">
@@ -177,14 +178,15 @@
     </section>
 
     <!-- WHAT WE DO -->
-    <section class="section services" id="services">
+    <section class="section services light" id="services">
       <div class="container">
         <div class="section__head">
           <p class="eyebrow reveal-up"><span class="dot"></span> What we do</p>
           <h2 class="h2 split">Three ways we put your phone to work.</h2>
         </div>
         <div class="services__grid">
-          <a href="plumber-website-design/" class="svc spotlight reveal-card">
+          <a href="plumber-website-design/" data-cursor="View" class="svc svc--white spotlight">
+            <span class="svc__big" aria-hidden="true">01</span>
             <div class="svc__icon">
               <svg viewBox="0 0 48 48" width="40" height="40"><rect x="6" y="9" width="36" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M18 41h12M24 35v6" stroke="currentColor" stroke-width="2.4"/><path d="M13 18h14M13 24h9" stroke="var(--flame)" stroke-width="2.4" stroke-linecap="round"/></svg>
             </div>
@@ -193,7 +195,8 @@
             <p>A fast, mobile-first WordPress site with click-to-call on every page, a quote form, service pages (blocked drains, hot water, burst pipes, gas fitting), suburb pages and a reviews section.</p>
             <span class="svc__link">Explore website design <span>→</span></span>
           </a>
-          <a href="local-seo-for-plumbers/" class="svc spotlight reveal-card">
+          <a href="local-seo-for-plumbers/" data-cursor="View" class="svc svc--navy spotlight">
+            <span class="svc__big" aria-hidden="true">02</span>
             <div class="svc__icon">
               <svg viewBox="0 0 48 48" width="40" height="40"><path d="M24 43s-13-12.5-13-23a13 13 0 0 1 26 0c0 10.5-13 23-13 23Z" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="24" cy="20" r="5" fill="none" stroke="var(--flame)" stroke-width="2.4"/></svg>
             </div>
@@ -202,7 +205,8 @@
             <p>Google Business Profile setup and optimisation, service + suburb pages, a simple system to collect more Google reviews, and a monthly report in calls, not vanity rankings.</p>
             <span class="svc__link">Explore local SEO <span>→</span></span>
           </a>
-          <a href="contact/" class="svc spotlight reveal-card">
+          <a href="contact/" data-cursor="View" class="svc svc--flame spotlight">
+            <span class="svc__big" aria-hidden="true">03</span>
             <div class="svc__icon">
               <svg viewBox="0 0 48 48" width="40" height="40"><path d="M24 5l15 6v11c0 10-6.5 17.5-15 21-8.5-3.5-15-11-15-21V11l15-6Z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M17 24l5 5 9-10" fill="none" stroke="var(--flame)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </div>
@@ -215,22 +219,28 @@
       </div>
     </section>
 
+    <!-- BIG SCROLL TYPE -->
+    <section class="bigtype light" aria-hidden="true">
+      <div class="bigtype__row" data-dir="-1"><span>More calls</span><i>✦</i><span class="o">Fewer shared leads</span><i>✦</i><span>More calls</span><i>✦</i><span class="o">Fewer shared leads</span><i>✦</i></div>
+      <div class="bigtype__row" data-dir="1"><span class="o">Booked jobs</span><i>✦</i><span>Google Maps</span><i>✦</i><span class="o">Booked jobs</span><i>✦</i><span>Google Maps</span><i>✦</i></div>
+    </section>
+
     <!-- STATS -->
-    <section class="stats" aria-label="Key numbers">
+    <section class="stats dark" aria-label="Key numbers">
       <div class="container stats__grid">
-        <div class="stat reveal-up">
+        <div class="stat">
           <div class="stat__num"><span data-count="22">0</span>k–<span data-count="49">0</span>k</div>
           <p>“plumber near me” searches a month in Australia <small>(tool estimates vary)</small></p>
         </div>
-        <div class="stat reveal-up">
+        <div class="stat">
           <div class="stat__num"><span data-count="7">0</span>–<span data-count="10">0</span><small> days</small></div>
           <p>From go-ahead to your new website live</p>
         </div>
-        <div class="stat reveal-up">
+        <div class="stat">
           <div class="stat__num"><span data-count="4">0</span>–<span data-count="8">0</span><small> wks</small></div>
           <p>When Google Maps improvements usually start to show</p>
         </div>
-        <div class="stat reveal-up">
+        <div class="stat">
           <div class="stat__num"><span data-count="1">0</span><small> day</small></div>
           <p>Reply time, in Australian business hours</p>
         </div>
@@ -238,7 +248,7 @@
     </section>
 
     <!-- HOW IT WORKS -->
-    <section class="section process" id="process">
+    <section class="section process light" id="process">
       <div class="container process__wrap">
         <div class="process__aside">
           <p class="eyebrow reveal-up"><span class="dot"></span> How it works</p>
@@ -267,9 +277,9 @@
     </section>
 
     <!-- PACKAGES (fallback copy until Decision 1 is approved) -->
-    <section class="section packages" id="packages">
+    <section class="section packages light" id="packages">
       <div class="container">
-        <div class="pkg reveal-card">
+        <div class="pkg dark">
           <div class="pkg__glow" aria-hidden="true"></div>
           <p class="eyebrow"><span class="dot"></span> Packages</p>
           <h2 class="h2">One fixed price. No surprises.</h2>
@@ -285,7 +295,7 @@
     </section>
 
     <!-- FAQ -->
-    <section class="section faq" id="faq">
+    <section class="section faq light" id="faq">
       <div class="container faq__wrap">
         <div>
           <p class="eyebrow reveal-up"><span class="dot"></span> FAQ</p>
@@ -321,7 +331,7 @@
     </section>
 
     <!-- FINAL CTA -->
-    <section class="cta">
+    <section class="cta sheet-dark">
       <div class="cta__rings" aria-hidden="true"><span></span><span></span><span></span></div>
       <div class="container cta__inner">
         <h2 class="cta__title split">Ready for more calls from Google — and fewer shared hipages leads?</h2>
