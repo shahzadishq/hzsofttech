@@ -31,3 +31,20 @@ python3 -m http.server 8000
 ## Deploy (GitHub Pages)
 
 Settings → Pages → Source: *Deploy from a branch* → `main` / root.
+
+## Images to add
+
+Drop these files in and they appear automatically (until then a labelled placeholder shows):
+
+| File | Where | Suggested photo |
+|---|---|---|
+| `assets/img/services/website.jpg` | Plumber Website Design card | A plumber on a job (landscape, ~1400px wide) |
+| `assets/img/services/local-seo.jpg` | Local SEO card (top banner) | Someone searching on a phone / a van in a suburb street |
+| `assets/img/services/care-plan.jpg` | Care Plan card (shown as a duotone behind the orange) | Tools laid out / a laptop |
+| `assets/img/rao.jpg` | About section | Rao's real photo, portrait 4:5 |
+
+Use your own photos or free-licence stock (e.g. Unsplash, Pexels). Keep each under ~300 KB (JPG, 80% quality).
+
+## Testimonials
+
+The case-studies section has three **Sample testimonial** cards (clearly tagged). Replace them in `index.html` with real client quotes (with the client's OK) before launch and remove the tags.

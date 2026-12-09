@@ -87,6 +87,24 @@
     walk(el);
   };
 
+  // Live Pakistan / Perth clocks (About section)
+  const clocks = $$(".clock"), clockTexts = $$(".clock-txt");
+  const tzParts = (tz) => {
+    const p = new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "numeric", minute: "numeric", second: "numeric", hour12: false }).formatToParts(new Date());
+    const g = (t) => +p.find((x) => x.type === t).value;
+    return { h: g("hour") % 24, m: g("minute"), s: g("second") };
+  };
+  const tickClocks = () => {
+    clocks.forEach((c) => {
+      const { h, m, s } = tzParts(c.dataset.tz);
+      $(".h", c).style.transform = `rotate(${(h % 12) * 30 + m * 0.5}deg)`;
+      $(".m", c).style.transform = `rotate(${m * 6 + s * 0.1}deg)`;
+      $(".s", c).style.transform = `rotate(${s * 6}deg)`;
+    });
+    clockTexts.forEach((t) => (t.textContent = new Intl.DateTimeFormat("en-AU", { timeZone: t.dataset.tz, hour: "numeric", minute: "2-digit", hour12: true }).format(new Date())));
+  };
+  if (clocks.length) { tickClocks(); setInterval(tickClocks, 1000); }
+
   const hideLoader = () => $(".loader")?.classList.add("is-done");
 
   // Flowing lines canvas in the hero ("water + data flow")
