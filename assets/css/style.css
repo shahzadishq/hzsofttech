@@ -544,13 +544,14 @@ html:not(.js) .checks i { background: #fff; } html:not(.js) .checks i::after { t
 
 /* Website card: photo panel with the browser mockup floating over it */
 .bento__card--web .svc-media { flex: 0 0 56%; align-self: stretch; position: relative; margin: -38px -38px 0 0; min-height: 420px; }
-.bento__card--web .ph--web { position: absolute; inset: 0 0 0 12%; border-radius: 0 28px 0 0; }
+.bento__card--web .ph--web { position: absolute; inset: 0 0 0 8%; border-radius: 0 28px 0 0; }
+.bento__card--web .ph--web img { object-position: 70% 40%; }
 .bento__card--web .ph--web::before { z-index: 1; }
 .ph--web.is-missing::after { top: 16px; bottom: auto; text-align: right; }
-.bento__card--web .svc-media .browser { position: absolute; left: 0; bottom: 0; width: 78%; margin: 0; border-radius: 18px 18px 0 0; border-right: 1px solid #e3e6f0; z-index: 2; }
+.bento__card--web .svc-media .browser { position: absolute; left: 0; bottom: 0; width: 60%; margin: 0; border-radius: 18px 18px 0 0; border-right: 1px solid #e3e6f0; z-index: 2; }
 .bento__card--web .svc-media .browser__bar { border-radius: 18px 18px 0 0; }
-.bento__card--web .svc-media .browser__body { padding-bottom: 24px; }
-.bento__card--web .svc-media .browser__call { right: -30px; }
+.bento__card--web .svc-media .browser__body { padding-bottom: 24px; max-height: 250px; overflow: hidden; }
+.bento__card--web .svc-media .browser__call { right: -60px; }
 .bento__card--web .bento__copy { flex: 1; }
 
 /* SEO card: photo banner across the top */
@@ -561,7 +562,7 @@ html:not(.js) .checks i { background: #fff; } html:not(.js) .checks i::after { t
 
 /* Care card: duotone photo behind the orange */
 .ph--bg { position: absolute; inset: 0; z-index: -2; background: transparent; }
-.ph--bg img { mix-blend-mode: luminosity; opacity: .28; }
+.ph--bg img { mix-blend-mode: luminosity; opacity: .2; }
 .ph--bg.is-missing::before { background: none; }
 .ph--bg.is-missing::after { left: auto; right: 18px; bottom: 14px; text-align: right; }
 

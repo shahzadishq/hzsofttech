@@ -32,18 +32,20 @@ python3 -m http.server 8000
 
 Settings → Pages → Source: *Deploy from a branch* → `main` / root.
 
-## Images to add
+## Images
 
-Drop these files in and they appear automatically (until then a labelled placeholder shows):
+Stock photos from Unsplash (free under the Unsplash License, no attribution required):
 
-| File | Where | Suggested photo |
+| File | Used in | Unsplash photo |
 |---|---|---|
-| `assets/img/services/website.jpg` | Plumber Website Design card | A plumber on a job (landscape, ~1400px wide) |
-| `assets/img/services/local-seo.jpg` | Local SEO card (top banner) | Someone searching on a phone / a van in a suburb street |
-| `assets/img/services/care-plan.jpg` | Care Plan card (shown as a duotone behind the orange) | Tools laid out / a laptop |
-| `assets/img/rao.jpg` | About section | Rao's real photo, portrait 4:5 |
+| `assets/img/services/website.jpg` | Plumber Website Design card | unsplash.com/photos/c314Gh8dXAo (Timur Shakerzianov) |
+| `assets/img/services/local-seo.jpg` | Local SEO card banner | unsplash.com/photos/N6e9cnOMXEk |
+| `assets/img/services/care-plan.jpg` | Care Plan card (duotone) | unsplash.com/photos/HLFa02aYfRg |
+| `assets/img/about-workspace.jpg` | About photo, until Rao's real photo is added | unsplash.com/photos/JO_S6ewBqAk |
 
-Use your own photos or free-licence stock (e.g. Unsplash, Pexels). Keep each under ~300 KB (JPG, 80% quality).
+**Rao's photo:** add `assets/img/rao.jpg` (portrait 4:5). It replaces the workspace photo automatically. Don't use a stock photo of a person here: visitors would take it as Rao.
+
+To swap any photo, replace the file with the same name. Keep each under ~300 KB.
 
 ## Testimonials
 

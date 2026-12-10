@@ -82,6 +82,51 @@
   };
   if (clocks.length) { tickClocks(); setInterval(tickClocks, 1000); }
 
+
+  // Problem 2: chat messages appear one by one when visible
+  $$("[data-chat]").forEach((chat) => {
+    const msgs = $$(".pr2-msg", chat), typing = $(".pr2-typing", chat);
+    const run = () => {
+      msgs.forEach((m) => m.classList.remove("show")); typing.classList.remove("show");
+      const last = msgs.length - 1;
+      msgs.slice(0, last).forEach((m, i) => setTimeout(() => m.classList.add("show"), 300 + i * 900));
+      setTimeout(() => typing.classList.add("show"), 300 + last * 900);
+      setTimeout(() => { typing.classList.remove("show"); msgs[last].classList.add("show"); }, 300 + last * 900 + 1400);
+    };
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { run(); o.disconnect(); } }, { threshold: 0.4 }).observe(chat);
+  });
+
+  // Problem 3: tap to flip on touch screens
+  $$(".pr3-card").forEach((c) => c.addEventListener("click", () => c.classList.toggle("is-flipped")));
+
+  // Problem 5: tick two to unlock
+  $$("[data-quiz]").forEach((box) => {
+    const boxes = $$("input", box), meter = $(".pr5-meter i", box);
+    const update = () => {
+      const n = boxes.filter((b) => b.checked).length;
+      meter.style.width = (n / boxes.length) * 100 + "%";
+      box.classList.toggle("is-done", n >= 2);
+    };
+    boxes.forEach((b) => b.addEventListener("change", update));
+  });
+
+  // Loaders: replay buttons, auto-replay every 6s, counters
+  const countLoader = (root) => $$("[data-count-loader]", root).forEach((el) => {
+    let n = 0; clearInterval(el._t);
+    el._t = setInterval(() => { n = Math.min(100, n + Math.ceil(Math.random() * 9)); el.textContent = n + "%"; if (n >= 100) clearInterval(el._t); }, 45);
+  });
+  const replay = (cell) => {
+    const ld = $(".ld", cell);
+    const clone = ld.cloneNode(true);
+    ld.replaceWith(clone);
+    countLoader(clone);
+  };
+  $$(".ld-cell").forEach((cell) => {
+    $(".ld-replay", cell).addEventListener("click", () => replay(cell));
+    countLoader(cell);
+    setInterval(() => { if (!document.hidden) replay(cell); }, 6000);
+  });
+
   // Gallery nav: highlight current group
   const links = $$(".gnav__tabs a");
   const groups = links.map((a) => $(a.getAttribute("href")));

@@ -22,6 +22,8 @@
       <a href="#hero-options" class="is-active">Hero ×5</a>
       <a href="#about-options">About ×5</a>
       <a href="#services-options">Services ×5</a>
+      <a href="#problem-options">Problem ×5</a>
+      <a href="#loader-options">Loader ×5</a>
       <a href="#results-option">Case studies</a>
     </nav>
     <span class="gnav__hint">Pick one per section, e.g. “Hero 3, About 2, Services 5”</span>
@@ -386,9 +388,114 @@
     </section>
   </div>
 
+  <!-- ======================= PROBLEM OPTIONS ======================= -->
+  <div class="group" id="problem-options">
+    <div class="group__title"><span>04</span><h2>Problem section options</h2><p>Five ways to show the three problems, each with its own heading and wording.</p></div>
+
+    <!-- PROBLEM 1 -->
+    <div class="label"><b>Problem 1</b> Numbered cards (current) <em>Light · three white cards, key words get crossed out on scroll</em></div>
+    <section class="v pr-v1 light">
+      <div class="container">
+        <div class="rv"><p class="eyebrow"><span class="dot"></span> The problem</p><h2 class="h2">Sound familiar?</h2><p class="pr-intro">Three things we hear from plumbers almost every week.</p></div>
+        <div class="pr1-grid">
+          <article class="pr1-card rv"><span>01</span><p>You pay hipages for leads that <s>three other plumbers</s> also bought.</p></article>
+          <article class="pr1-card rv"><span>02</span><p>Your website gets visits, but <s>the phone stays quiet.</s></p></article>
+          <article class="pr1-card rv"><span>03</span><p>A competitor with worse reviews shows <s>above you</s> on Google Maps.</p></article>
+        </div>
+        <p class="pr-punch rv">If two of these are true, the problem usually isn’t your work. It’s that Google can’t see you properly, and your website doesn’t make calling easy. <b>That’s exactly what we fix.</b></p>
+      </div>
+    </section>
+
+    <!-- PROBLEM 2 -->
+    <div class="label"><b>Problem 2</b> Chat bubbles <em>Light · the problems appear as messages a plumber would send, then HZ replies</em></div>
+    <section class="v pr-v2 light">
+      <div class="container pr2-wrap">
+        <div class="rv"><p class="eyebrow"><span class="dot"></span> The problem</p><h2 class="h2">Is this you?</h2><p class="pr-intro">Most plumbers we talk to say at least one of these.</p></div>
+        <div class="pr2-chat" data-chat>
+          <div class="pr2-msg"><span class="pr2-av"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><p>I pay hipages for leads that three other plumbers also bought.</p></div>
+          <div class="pr2-msg"><span class="pr2-av"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><p>My website gets visits, but the phone stays quiet.</p></div>
+          <div class="pr2-msg"><span class="pr2-av"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><p>A competitor with worse reviews shows above me on Google Maps.</p></div>
+          <div class="pr2-typing"><i></i><i></i><i></i></div>
+          <div class="pr2-msg pr2-msg--us"><p>The problem usually isn’t your work. Google can’t see you properly, and your website doesn’t make calling easy. <b>That’s exactly what we fix.</b></p><span class="pr2-av pr2-av--us"><img src="assets/img/favicon.png" alt="" /></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROBLEM 3 -->
+    <div class="label"><b>Problem 3</b> Problem → fix flip cards <em>Dark · each card flips (hover or tap) from the problem to how we fix it</em></div>
+    <section class="v pr-v3 dark">
+      <div class="container">
+        <div class="pr3-head rv"><div><p class="eyebrow"><span class="dot"></span> The problem</p><h2 class="h2">Three problems. Three fixes.</h2></div><p class="pr-intro">Hover or tap a card to see the fix.</p></div>
+        <div class="pr3-grid">
+          <button class="pr3-card rv" type="button"><span class="pr3-inner">
+            <span class="pr3-face pr3-front"><em>Problem 01</em><b>Shared leads</b><span>You pay hipages for leads that three other plumbers also bought.</span><i>↻ See the fix</i></span>
+            <span class="pr3-face pr3-back"><em>The fix</em><b>Calls that come to you</b><span>Your own website and Google Maps visibility, so customers call you directly.</span></span>
+          </span></button>
+          <button class="pr3-card rv" type="button"><span class="pr3-inner">
+            <span class="pr3-face pr3-front"><em>Problem 02</em><b>A quiet phone</b><span>Your website gets visits, but the phone stays quiet.</span><i>↻ See the fix</i></span>
+            <span class="pr3-face pr3-back"><em>The fix</em><b>Calling made easy</b><span>Click-to-call on every page, a quote form, and service and suburb pages.</span></span>
+          </span></button>
+          <button class="pr3-card rv" type="button"><span class="pr3-inner">
+            <span class="pr3-face pr3-front"><em>Problem 03</em><b>Outranked on Maps</b><span>A competitor with worse reviews shows above you on Google Maps.</span><i>↻ See the fix</i></span>
+            <span class="pr3-face pr3-back"><em>The fix</em><b>Seen on Google Maps</b><span>Google Business Profile optimisation and a simple system to collect more reviews.</span></span>
+          </span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROBLEM 4 -->
+    <div class="label"><b>Problem 4</b> Big editorial rows <em>Light · huge red ✕ icons, short headline + one line, rows slide in</em></div>
+    <section class="v pr-v4 light">
+      <div class="container">
+        <div class="rv"><p class="eyebrow"><span class="dot"></span> The problem</p><h2 class="h2">What’s costing you calls.</h2></div>
+        <div class="pr4-list">
+          <div class="pr4-row rv"><span class="pr4-x">✕</span><h3>Shared leads</h3><p>You pay hipages for leads that three other plumbers also bought.</p></div>
+          <div class="pr4-row rv"><span class="pr4-x">✕</span><h3>Visits, no calls</h3><p>Your website gets visits, but the phone stays quiet.</p></div>
+          <div class="pr4-row rv"><span class="pr4-x">✕</span><h3>Outranked on Maps</h3><p>A competitor with worse reviews shows above you on Google Maps.</p></div>
+        </div>
+        <div class="pr4-fix rv"><span class="pr4-tick">✓</span><p>If two of these are true, the problem usually isn’t your work. It’s that Google can’t see you properly, and your website doesn’t make calling easy. <b>That’s exactly what we fix.</b></p></div>
+      </div>
+    </section>
+
+    <!-- PROBLEM 5 -->
+    <div class="label"><b>Problem 5</b> Tick what’s true <em>Light · interactive checklist; tick two and the answer unlocks with a CTA</em></div>
+    <section class="v pr-v5 light">
+      <div class="container pr5-wrap">
+        <div class="rv"><p class="eyebrow"><span class="dot"></span> Quick check</p><h2 class="h2">Tick what’s true for your business.</h2><p class="pr-intro">Takes five seconds.</p></div>
+        <div class="pr5-box rv" data-quiz>
+          <label class="pr5-item"><input type="checkbox" /><span class="pr5-check"></span><span>I pay hipages for leads that three other plumbers also bought.</span></label>
+          <label class="pr5-item"><input type="checkbox" /><span class="pr5-check"></span><span>My website gets visits, but the phone stays quiet.</span></label>
+          <label class="pr5-item"><input type="checkbox" /><span class="pr5-check"></span><span>A competitor with worse reviews shows above me on Google Maps.</span></label>
+          <div class="pr5-meter"><i></i></div>
+          <div class="pr5-result">
+            <p class="pr5-wait">Tick at least two to see what it means.</p>
+            <div class="pr5-ans"><p>If two of these are true, the problem usually isn’t your work. It’s that Google can’t see you properly, and your website doesn’t make calling easy. <b>That’s exactly what we fix.</b></p><a class="btn btn--flame" href="contact/">Get a free audit →</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ======================= LOADER OPTIONS ======================= -->
+  <div class="group" id="loader-options">
+    <div class="group__title"><span>05</span><h2>Loading spinner options</h2><p>What visitors see for about a second while the page loads. Each one replays on its own; press Replay to watch again.</p></div>
+    <div class="ld-grid">
+      <div class="ld-cell"><div class="ld-top"><b>Loader 1</b> Logo + bar (current)<button class="ld-replay" type="button">↻ Replay</button></div>
+        <div class="ld ld1"><img src="assets/img/logo-dark-bg.png" alt="" /><div class="ld1-bar"><i></i></div></div></div>
+      <div class="ld-cell"><div class="ld-top"><b>Loader 2</b> Logo reveal + glow<button class="ld-replay" type="button">↻ Replay</button></div>
+        <div class="ld ld2"><div class="ld2-glow"></div><img src="assets/img/logo-dark-bg.png" alt="" /><p>Websites &amp; Local SEO for plumbers</p></div></div>
+      <div class="ld-cell"><div class="ld-top"><b>Loader 3</b> Water drop<button class="ld-replay" type="button">↻ Replay</button></div>
+        <div class="ld ld3"><span class="ld3-drop"></span><span class="ld3-ring"></span><span class="ld3-ring ld3-ring--2"></span><img src="assets/img/logo-dark-bg.png" alt="" /></div></div>
+      <div class="ld-cell"><div class="ld-top"><b>Loader 4</b> Pipe flow + counter<button class="ld-replay" type="button">↻ Replay</button></div>
+        <div class="ld ld4"><svg viewBox="0 0 260 120" aria-hidden="true"><path class="ld4-pipe" d="M10 90 H90 Q110 90 110 70 V40 Q110 20 130 20 H170 Q190 20 190 40 V70 Q190 90 210 90 H250"/><path class="ld4-flow" pathLength="1" d="M10 90 H90 Q110 90 110 70 V40 Q110 20 130 20 H170 Q190 20 190 40 V70 Q190 90 210 90 H250"/></svg><b class="ld4-num" data-count-loader>0%</b></div></div>
+      <div class="ld-cell"><div class="ld-top"><b>Loader 5</b> Curtain reveal<button class="ld-replay" type="button">↻ Replay</button></div>
+        <div class="ld ld5"><div class="ld5-page"><span>Websites that bring Australian plumbers <em>more calls.</em></span></div><div class="ld5-panel ld5-panel--l"></div><div class="ld5-panel ld5-panel--r"></div><div class="ld5-mid"><img src="assets/img/logo-dark-bg.png" alt="" /><b data-count-loader>0%</b></div></div></div>
+    </div>
+  </div>
+
   <!-- ======================= CASE STUDIES ======================= -->
   <div class="group" id="results-option">
-    <div class="group__title"><span>04</span><h2>Case studies &amp; testimonials</h2><p>Honest until the first real result lands. The quote card layout is ready for it.</p></div>
+    <div class="group__title"><span>06</span><h2>Case studies &amp; testimonials</h2><p>Honest until the first real result lands. The quote card layout is ready for it.</p></div>
     <div class="label"><b>Case studies</b> Founder spots <em>Dark · three open founder spots, what each case study will measure, ready-made quote card</em></div>
     <!-- CASE STUDIES & TESTIMONIALS
          Honest by design: no invented results or reviews, ever.
