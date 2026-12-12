@@ -1,11 +1,9 @@
 /* HZ Soft Tech — homepage interactions */
 (() => {
-  // ---- CONFIG -------------------------------------------------------------
-  // RAO: put your WhatsApp number here, international format, digits only.
-  // Example: "923001234567". Until it's set, WhatsApp buttons go to /contact/.
-  const WHATSAPP_NUMBER = "";
-  const WHATSAPP_TEXT = "Hi HZ Soft Tech, I'd like a free audit for my plumbing business.";
-  // ------------------------------------------------------------------------
+  // WhatsApp settings live in assets/js/config.js (shared by every page)
+  const CFG = window.HZ_CONFIG || {};
+  const WHATSAPP_NUMBER = CFG.WHATSAPP_NUMBER || "";
+  const WHATSAPP_TEXT = CFG.WHATSAPP_TEXT || "Hi HZ Soft Tech, I'd like a free audit for my plumbing business.";
 
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -19,7 +17,7 @@
       a.target = "_blank";
       a.rel = "noopener";
     } else {
-      a.href = "contact/";
+      a.href = (document.documentElement.dataset.root || "") + "contact/";
     }
   });
 
@@ -275,9 +273,9 @@
     const intro = gsap.timeline({ paused: true, defaults: { ease: "expo.out" } });
     intro
       .from(".nav__inner", { y: -30, opacity: 0, duration: 1 })
-      .fromTo(".hero .eyebrow", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: .9 }, "<.1")
-      .from(".hero__title .word > span", { yPercent: 110, rotate: 4, duration: 1.2, stagger: .06 }, "<.1")
-      .fromTo(".hero__sub, .hero__ctas", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1, stagger: .12 }, "<.4")
+      .fromTo(".hero .eyebrow, .page-hero .eyebrow", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: .9 }, "<.1")
+      .from(".hero__title .word > span, .page-hero h1 .word > span", { yPercent: 110, rotate: 4, duration: 1.2, stagger: .06 }, "<.1")
+      .fromTo(".hero__sub, .hero__ctas, .page-hero__sub, .page-hero .v-ctas, .crumbs", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1, stagger: .12 }, "<.4")
       .from(".phone", { y: 80, rotateX: 20, opacity: 0, duration: 1.4 }, "<-.2")
       .from(".float-card", { scale: .6, opacity: 0, duration: 1, stagger: .15, ease: "back.out(1.6)" }, "<.5")
       .from(".rank--you", { y: 92, duration: 1.1, ease: "power3.inOut" }, "<.3")
@@ -287,14 +285,17 @@
     // Floating cards bob forever
     $$(".float-card").forEach((c, i) => gsap.to(c, { y: i % 2 ? 12 : -12, duration: 2.6 + i * .4, repeat: -1, yoyo: true, ease: "sine.inOut", delay: 2 }));
 
+    if ($(".hero")) {
     // Hero parallax on scroll
     gsap.to(".hero__visual", { yPercent: -14, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
     gsap.to(".hero__copy", { yPercent: 10, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
     gsap.to(".hero__orb--a", { y: 200, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+    gsap.to(".hero__inner", { scale: .94, ease: "none", scrollTrigger: { trigger: ".hero", start: "center top", end: "bottom top", scrub: true } });
+    }
 
     // Section headings (split words)
     $$(".split").forEach((el) => {
-      if (el.closest(".hero")) return;
+      if (el.closest(".hero, .page-hero")) return;
       gsap.from(el.querySelectorAll(".word > span"), {
         yPercent: 110, rotate: 3, duration: 1.1, stagger: .045, ease: "expo.out",
         scrollTrigger: { trigger: el, start: "top 85%" },
@@ -303,7 +304,7 @@
 
     // Generic reveals
     $$(".reveal-up").forEach((el) => {
-      if (el.closest(".hero")) return;
+      if (el.closest(".hero, .page-hero")) return;
       gsap.fromTo(el, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 90%" } });
     });
     ScrollTrigger.batch(".reveal-card", {
@@ -326,35 +327,26 @@
     $$("[data-count]").forEach((el) => ScrollTrigger.create({ trigger: el, start: "top 88%", once: true, onEnter: () => countUp(el) }));
 
     // Process: line draws, steps activate
-    gsap.to(".steps__line span", { scaleY: 1, ease: "none", scrollTrigger: { trigger: ".steps", start: "top 65%", end: "bottom 60%", scrub: true } });
+    if ($(".steps")) gsap.to(".steps__line span", { scaleY: 1, ease: "none", scrollTrigger: { trigger: ".steps", start: "top 65%", end: "bottom 60%", scrub: true } });
     $$(".step").forEach((s) => {
       ScrollTrigger.create({ trigger: s, start: "top 62%", onEnter: () => s.classList.add("is-active"), onLeaveBack: () => s.classList.remove("is-active") });
       gsap.from(s, { x: 60, opacity: 0, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: s, start: "top 85%" } });
     });
 
-    gsap.to(".hero__inner", { scale: .94, ease: "none", scrollTrigger: { trigger: ".hero", start: "center top", end: "bottom top", scrub: true } });
 
     // Services bento: cards rise in, then each mini-illustration plays
     ScrollTrigger.batch(".bento__card", {
       start: "top 88%",
       onEnter: (els) => gsap.fromTo(els, { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, stagger: .12, ease: "expo.out" }),
     });
+    if ($(".bento__card--web")) {
     // Website card: photo eases in, chip pops
     gsap.from(".ph--web img", { scale: 1.15, duration: 1.6, ease: "expo.out", scrollTrigger: { trigger: ".bento__card--web", start: "top 80%" } });
     gsap.from(".svc-chip", { scale: .6, opacity: 0, duration: .8, ease: "back.out(1.8)", delay: .3, scrollTrigger: { trigger: ".bento__card--web", start: "top 70%" } });
-    // SEO card: the calls line draws upward
-    const line = $(".chart__line");
-    if (line) {
-      const len = line.getTotalLength();
-      gsap.set(line, { strokeDasharray: len, strokeDashoffset: len });
-      const tl = gsap.timeline({ scrollTrigger: { trigger: ".chart", start: "top 85%" } });
-      tl.to(line, { strokeDashoffset: 0, duration: 1.8, ease: "power2.inOut" })
-        .from(".chart__area", { opacity: 0, duration: 1 }, "<.6")
-        .from(".chart__dot", { scale: 0, transformOrigin: "center", duration: .6, ease: "back.out(3)" }, "-=.3");
     }
     // Care card: checklist ticks one by one
     const checks = $$(".checks li");
-    ScrollTrigger.create({ trigger: ".checks", start: "top 85%", once: true,
+    if (checks.length) ScrollTrigger.create({ trigger: ".checks", start: "top 85%", once: true,
       onEnter: () => checks.forEach((li, i) => setTimeout(() => li.classList.add("is-done"), 300 + i * 260)) });
 
     // Giant type rows slide in opposite directions with scroll (+ skew on fast scroll)
@@ -368,34 +360,42 @@
       ScrollTrigger.create({ trigger: ".bigtype", start: "top bottom", end: "bottom top", onUpdate: (self) => skewTo(gsap.utils.clamp(-8, 8, self.getVelocity() / -300)) });
     }
 
+    if ($(".why__table")) {
     // Why table: rows slide in one by one, ticks pop
     gsap.from(".why__row:not(.why__row--head)", { x: 40, opacity: 0, duration: .9, stagger: .09, ease: "expo.out",
       scrollTrigger: { trigger: ".why__table", start: "top 78%" } });
     gsap.from(".why__row i.y", { scale: 0, duration: .6, stagger: .09, ease: "back.out(3)", delay: .3,
       scrollTrigger: { trigger: ".why__table", start: "top 78%" } });
+    }
 
+    if ($(".pkg")) {
     // Packages card opens from a clipped window
     gsap.fromTo(".pkg", { clipPath: "inset(10% 8% 10% 8% round 48px)", scale: .96 }, {
       clipPath: "inset(0% 0% 0% 0% round 32px)", scale: 1, ease: "none",
       scrollTrigger: { trigger: ".pkg", start: "top 95%", end: "top 35%", scrub: true },
     });
     gsap.from(".pkg > *:not(.pkg__glow)", { y: 30, opacity: 0, stagger: .08, duration: 1, ease: "expo.out", scrollTrigger: { trigger: ".pkg", start: "top 60%" } });
+    gsap.from(".pkg__glow", { scale: .4, opacity: 0, ease: "none", scrollTrigger: { trigger: ".pkg", start: "top 90%", end: "top 30%", scrub: true } });
+    }
 
     // Stats: numbers rise in from below
-    gsap.from(".stat", { y: 50, opacity: 0, stagger: .1, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: ".stats", start: "top 80%" } });
+    if ($(".stats")) gsap.from(".stat", { y: 50, opacity: 0, stagger: .1, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: ".stats", start: "top 80%" } });
 
-    // Packages glow breathes as it enters
-    gsap.from(".pkg__glow", { scale: .4, opacity: 0, ease: "none", scrollTrigger: { trigger: ".pkg", start: "top 90%", end: "top 30%", scrub: true } });
 
+    if ($(".cta")) {
     // CTA photo drifts slowly behind the overlay
     gsap.fromTo(".cta__bg img", { yPercent: -6 }, { yPercent: 6, ease: "none", scrollTrigger: { trigger: ".cta", start: "top bottom", end: "bottom top", scrub: true } });
 
     // CTA rings scale with scroll
     gsap.from(".cta__rings", { scale: .6, ease: "none", scrollTrigger: { trigger: ".cta", start: "top bottom", end: "center center", scrub: true } });
+    }
+
+    // Inner-page hero: image eases in
+    if ($(".page-hero__media")) gsap.from(".page-hero__media", { y: 60, opacity: 0, scale: .96, duration: 1.4, ease: "expo.out", delay: .2 });
 
     // Start
     // Keep the loader up until the drop → logo → tagline sequence has played and the text can be read
-    const MIN_LOADER = 3300;
+    const MIN_LOADER = $(".loader") ? 3300 : 0;
     const start = () => { hideLoader(); setTimeout(() => intro.play(), 250); };
     const startWhenReady = () => setTimeout(start, Math.max(0, MIN_LOADER - performance.now()));
     if (document.readyState === "complete") startWhenReady();
@@ -404,6 +404,7 @@
     let started = false; const _p = intro.play.bind(intro); intro.play = () => { if (!started) { started = true; _p(); ScrollTrigger.refresh(); } };
   };
 
+  if (window.gsap) gsap.config({ nullTargetWarn: false });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();

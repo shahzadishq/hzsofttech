@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /designs.html
+
+Sitemap: https://hzsofttech.com/sitemap.xml

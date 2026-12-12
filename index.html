@@ -7,10 +7,19 @@
   <meta name="description" content="HZ Soft Tech builds fast WordPress websites and local SEO for Australian plumbers — Google Maps visibility, suburb pages and reviews that bring calls, not just visits. Get a free audit." />
   <meta name="theme-color" content="#070A1C" />
   <link rel="icon" type="image/png" href="assets/img/favicon.png" />
-  <meta property="og:title" content="Websites &amp; Local SEO for Australian Plumbers | HZ Soft Tech" />
-  <meta property="og:description" content="Fast WordPress websites and local SEO for Australian plumbers. Get a free audit." />
-  <meta property="og:image" content="assets/img/logo-original.png" />
+  <link rel="canonical" href="https://hzsofttech.com/" />
+  <link rel="alternate" hreflang="en-AU" href="https://hzsofttech.com/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="geo.region" content="AU" />
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_AU" />
+  <meta property="og:site_name" content="HZ Soft Tech" />
+  <meta property="og:url" content="https://hzsofttech.com/" />
+  <meta property="og:title" content="Websites &amp; Local SEO for Australian Plumbers | HZ Soft Tech" />
+  <meta property="og:description" content="Fast WordPress websites and local SEO for plumbers across Australia. Google Maps visibility, suburb pages and reviews that bring calls. Get a free audit." />
+  <meta property="og:image" content="https://hzsofttech.com/assets/img/services/plumber-website-design-australia.jpg" />
+  <meta property="og:image:alt" content="Plumber website design for an Australian plumbing business" />
+  <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -22,12 +31,33 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "HZ Soft Tech",
-    "description": "WordPress websites and local SEO for Australian plumbers.",
-    "email": "info@hzsofttech.com",
-    "areaServed": "AU",
-    "sameAs": ["https://www.instagram.com/hzsofttech/", "https://www.linkedin.com/company/hzsofttech/"]
+    "@graph": [
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://hzsofttech.com/#business",
+        "name": "HZ Soft Tech",
+        "url": "https://hzsofttech.com/",
+        "logo": "https://hzsofttech.com/assets/img/logo-original.png",
+        "image": "https://hzsofttech.com/assets/img/services/plumber-website-design-australia.jpg",
+        "description": "WordPress websites and local SEO for plumbing businesses in Australia.",
+        "email": "info@hzsofttech.com",
+        "areaServed": { "@type": "Country", "name": "Australia" },
+        "knowsAbout": ["Plumber website design", "Local SEO for plumbers", "Google Business Profile optimisation"],
+        "sameAs": ["https://www.instagram.com/hzsofttech/", "https://www.linkedin.com/company/hzsofttech/"],
+        "makesOffer": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Plumber Website Design", "url": "https://hzsofttech.com/plumber-website-design/" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Local SEO for Plumbers", "url": "https://hzsofttech.com/local-seo-for-plumbers/" } }
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://hzsofttech.com/#website",
+        "url": "https://hzsofttech.com/",
+        "name": "HZ Soft Tech",
+        "inLanguage": "en-AU",
+        "publisher": { "@id": "https://hzsofttech.com/#business" }
+      }
+    ]
   }
   </script>
 </head>
@@ -57,7 +87,7 @@
   <header class="nav" id="top">
     <div class="nav__inner">
       <a href="./" class="nav__brand" aria-label="HZ Soft Tech home">
-        <img src="assets/img/logo-dark-bg.png" alt="HZ Soft Tech" width="141" height="87" />
+        <img src="assets/img/logo-dark-bg.png" alt="HZ Soft Tech — websites and local SEO for Australian plumbers" width="141" height="87" />
       </a>
       <nav class="nav__links" aria-label="Main">
         <div class="dropdown">
@@ -225,16 +255,6 @@
               <p>Google Business Profile setup and optimisation, service + suburb pages, a simple system to collect more Google reviews, and a monthly report in calls, not vanity rankings.</p>
               <span class="svc__link">Explore local SEO <span>→</span></span>
             </div>
-            <div class="chart" aria-hidden="true">
-              <div class="chart__head"><span>Calls from Google</span><em>Monthly report</em></div>
-              <svg viewBox="0 0 300 110" preserveAspectRatio="none">
-                <defs><linearGradient id="cg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fb4c2f" stop-opacity=".35"/><stop offset="1" stop-color="#fb4c2f" stop-opacity="0"/></linearGradient></defs>
-                <path class="chart__area" d="M0 95 C40 92 60 88 90 80 S150 70 180 55 S240 30 300 12 L300 110 L0 110Z" fill="url(#cg)"/>
-                <path class="chart__line" d="M0 95 C40 92 60 88 90 80 S150 70 180 55 S240 30 300 12" fill="none" stroke="#fb4c2f" stroke-width="3" stroke-linecap="round"/>
-                <circle class="chart__dot" cx="300" cy="12" r="5" fill="#fb4c2f"/>
-              </svg>
-              <div class="chart__months"><span>M1</span><span>M2</span><span>M3</span><span>M4</span><span>M5</span><span>M6</span></div>
-            </div>
           </a>
 
           <!-- 3. Care plan -->
@@ -257,7 +277,7 @@
             </div>
           </a>
         </div>
-        <p class="bento__note">Screens and charts are illustrative.</p>
+        <p class="bento__note">Screens are illustrative.</p>
       </div>
     </section>
 
@@ -327,7 +347,7 @@
         <div class="about__row">
           <div class="about__photo reveal-up">
             <div class="ph ph--rao" data-file="assets/img/rao.jpg">
-              <img src="assets/img/rao.jpg" alt="Rao, founder of HZ Soft Tech" loading="lazy" onerror="this.onerror=null;this.alt='HZ Soft Tech workspace';this.src='assets/img/about-workspace.jpg'" />
+              <img src="assets/img/rao.jpg" alt="Rao, founder of HZ Soft Tech, web designer for Australian plumbers" loading="lazy" onerror="this.onerror=null;this.alt='HZ Soft Tech workspace';this.src='assets/img/about-workspace.jpg'" />
             </div>
             <div class="about__badge">Rao · Founder, HZ Soft Tech</div>
           </div>
@@ -398,7 +418,7 @@
           <div class="why__row why__row--head" role="row">
             <span role="columnheader"></span>
             <span role="columnheader">Many agencies</span>
-            <span role="columnheader" class="why__us"><img src="assets/img/logo-dark-bg.png" alt="HZ Soft Tech" /></span>
+            <span role="columnheader" class="why__us"><img src="assets/img/logo-dark-bg.png" alt="HZ Soft Tech — websites and local SEO for Australian plumbers" /></span>
           </div>
           <div class="why__row" role="row"><b role="rowheader">Focus</b><span role="cell"><i class="x"></i>Every kind of business</span><span role="cell" class="why__us"><i class="y"></i>Plumbers (plus AC and heating)</span></div>
           <div class="why__row" role="row"><b role="rowheader">Reporting</b><span role="cell"><i class="x"></i>Rankings and traffic</span><span role="cell" class="why__us"><i class="y"></i>Calls and quote forms, in numbers you can check</span></div>
@@ -572,7 +592,7 @@
   <footer class="footer">
     <div class="container footer__inner">
       <div class="footer__brand">
-        <img src="assets/img/logo-dark-bg.png" alt="HZ Soft Tech" width="141" height="87" />
+        <img src="assets/img/logo-dark-bg.png" alt="HZ Soft Tech — websites and local SEO for Australian plumbers" width="141" height="87" />
         <p>HZ Soft Tech — Websites &amp; Local SEO for Australian Plumbers.</p>
       </div>
       <nav class="footer__links" aria-label="Footer">
@@ -597,7 +617,7 @@
     </div>
     <div class="container footer__bottom">
       <span>© 2026 HZ Soft Tech. All rights reserved.</span>
-      <span>Based in Pakistan · Working Australian (Perth) business hours</span>
+      <span>Serving plumbing businesses across Australia · Based in Pakistan, working Australian (Perth) business hours</span>
     </div>
   </footer>
 
@@ -609,6 +629,7 @@
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="assets/vendor/lenis.min.js" defer></script>
+  <script src="assets/js/config.js" defer></script>
   <script src="assets/js/main.js" defer></script>
 </body>
 </html>
