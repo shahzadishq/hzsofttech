@@ -393,10 +393,13 @@
     gsap.from(".cta__rings", { scale: .6, ease: "none", scrollTrigger: { trigger: ".cta", start: "top bottom", end: "center center", scrub: true } });
 
     // Start
+    // Keep the loader up until its drop → logo → tagline sequence has played (~2.5s)
+    const MIN_LOADER = 2500;
     const start = () => { hideLoader(); setTimeout(() => intro.play(), 250); };
-    if (document.readyState === "complete") setTimeout(start, 900);
-    else window.addEventListener("load", () => setTimeout(start, 600));
-    setTimeout(start, 3500); // safety
+    const startWhenReady = () => setTimeout(start, Math.max(0, MIN_LOADER - performance.now()));
+    if (document.readyState === "complete") startWhenReady();
+    else window.addEventListener("load", startWhenReady);
+    setTimeout(start, 4500); // safety
     let started = false; const _p = intro.play.bind(intro); intro.play = () => { if (!started) { started = true; _p(); ScrollTrigger.refresh(); } };
   };
 
