@@ -443,13 +443,10 @@
 .ld-cell--new { grid-column: 1 / -1; border-color: var(--flame); }
 .ld6 { height: 380px; }
 .ld6-stack { position: relative; z-index: 2; display: grid; justify-items: center; gap: 16px; }
-.ld6-stack img { width: 160px; animation: ldLogo 1.1s .85s var(--ease) both; }
-.ld6-stack p { color: #a7aed0; font-size: .8rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; animation: ldTag .8s 1.6s var(--ease) both; }
+.ld6-stack img { width: 160px; animation: ldLogo 1s .9s var(--ease) both; }
+.ld6-stack p { color: #a7aed0; font-size: .8rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; animation: ldTag .7s 1.3s var(--ease) both; }
 .ld6-glow { position: absolute; left: 50%; top: 50%; width: 300px; height: 300px; margin: -150px 0 0 -150px; border-radius: 50%; background: radial-gradient(circle, rgba(251,76,47,.45), transparent 65%); filter: blur(22px); opacity: 0; animation: ldGlowIn .9s .8s ease forwards, ldGlow 2.4s 1.7s ease-in-out infinite; }
-.ld6-drop { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; background: var(--flame); border-radius: 50% 0 50% 50%; transform: translateY(-200px) rotate(-45deg); animation: ld6Drop .8s cubic-bezier(.55,0,1,.45) forwards; }
-@keyframes ld6Drop { 90% { opacity: 1; } to { transform: translateY(0) rotate(-45deg); opacity: 0; } }
-.ld6-ring { position: absolute; left: 50%; top: 50%; width: 44px; height: 16px; margin: -8px 0 0 -22px; border: 2px solid var(--flame); border-radius: 50%; opacity: 0; animation: ldRing .9s .75s ease-out forwards; }
-.ld6-ring--2 { animation-delay: .95s; }
+.ld6 .lq { --fall: 200px; }
 
 @media (max-width: 1000px) {
   .pr1-grid, .pr3-grid { grid-template-columns: 1fr; }
