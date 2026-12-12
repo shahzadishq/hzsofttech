@@ -34,19 +34,19 @@ Settings → Pages → Source: *Deploy from a branch* → `main` / root.
 
 ## Images
 
-Stock photos from Unsplash (free under the Unsplash License, no attribution required):
-
-| File | Used in | Unsplash photo |
+| File | Used in | Source |
 |---|---|---|
-| `assets/img/services/website.jpg` | Plumber Website Design card | unsplash.com/photos/c314Gh8dXAo (Timur Shakerzianov) |
-| `assets/img/services/local-seo.jpg` | Local SEO card banner | unsplash.com/photos/N6e9cnOMXEk |
-| `assets/img/services/care-plan.jpg` | Care Plan card (duotone) | unsplash.com/photos/HLFa02aYfRg |
-| `assets/img/about-workspace.jpg` | About photo, until Rao's real photo is added | unsplash.com/photos/JO_S6ewBqAk |
-| `assets/img/cta-marketing.jpg` | Final CTA background (under a navy overlay) | unsplash.com/photos/hpjSkU2UYSU |
+| `assets/img/services/plumber-website-design-australia.jpg` | Plumber Website Design card | Supplied by HZ Soft Tech |
+| `assets/img/services/local-seo-for-plumbers-australia.jpg` | Local SEO card banner | Supplied by HZ Soft Tech |
+| `assets/img/services/website-care-plan-plumbers-australia.jpg` | Care Plan card banner | Supplied by HZ Soft Tech |
+| `assets/img/plumber-google-maps-search-australia.jpg` | Final CTA background (under a navy overlay) | Supplied by HZ Soft Tech |
+| `assets/img/about-workspace.jpg` | About photo, until Rao's real photo is added | Unsplash, unsplash.com/photos/JO_S6ewBqAk |
+
+All images are re-encoded JPEGs with metadata removed. Alt text mentions Australia for local SEO.
 
 **Rao's photo:** add `assets/img/rao.jpg` (portrait 4:5). It replaces the workspace photo automatically. Don't use a stock photo of a person here: visitors would take it as Rao.
 
-To swap any photo, replace the file with the same name. Keep each under ~300 KB.
+To swap a photo, replace the file with the same name. Keep each under ~250 KB.
 
 ## Testimonials
 

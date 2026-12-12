@@ -339,11 +339,9 @@
       start: "top 88%",
       onEnter: (els) => gsap.fromTo(els, { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, stagger: .12, ease: "expo.out" }),
     });
-    // Website card: the page "builds" block by block
-    gsap.from(".browser .bw", { y: 24, opacity: 0, duration: .8, stagger: .12, ease: "power3.out",
-      scrollTrigger: { trigger: ".browser", start: "top 85%" } });
-    gsap.from(".browser__call", { scale: .6, opacity: 0, duration: .8, ease: "back.out(1.8)", delay: .2,
-      scrollTrigger: { trigger: ".browser", start: "top 70%" } });
+    // Website card: photo eases in, chip pops
+    gsap.from(".ph--web img", { scale: 1.15, duration: 1.6, ease: "expo.out", scrollTrigger: { trigger: ".bento__card--web", start: "top 80%" } });
+    gsap.from(".svc-chip", { scale: .6, opacity: 0, duration: .8, ease: "back.out(1.8)", delay: .3, scrollTrigger: { trigger: ".bento__card--web", start: "top 70%" } });
     // SEO card: the calls line draws upward
     const line = $(".chart__line");
     if (line) {

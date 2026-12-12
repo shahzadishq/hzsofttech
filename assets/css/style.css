@@ -464,7 +464,9 @@ html:not(.js) .loader, .loader.is-done { opacity: 0; visibility: hidden; transit
 .bento__card--web .browser { flex: 0 0 56%; align-self: flex-end; }
 .bento__card--seo { grid-column: span 6; background: linear-gradient(155deg, #27326a, #10173d); color: #fff; border-color: transparent; }
 .bento__card--seo p { color: #b9bfe0; }
-.bento__card--care { grid-column: span 6; background: linear-gradient(140deg, #fb4c2f, #ff8a3d); color: #fff; border-color: transparent; flex-direction: row; align-items: center; }
+.bento__card--care { grid-column: span 6; background: linear-gradient(140deg, #fb4c2f, #ff8a3d); color: #fff; border-color: transparent; }
+.care__row { display: flex; gap: 26px; align-items: center; }
+.bento__card--care .ph--top { -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
 .bento__card--care p { color: rgba(255,255,255,.88); }
 .bento__card--care .svc__tag { background: rgba(255,255,255,.2); color: #fff; }
 .bento__card--care .svc__link span { color: #fff; }
@@ -586,8 +588,10 @@ html:not(.js) .checks i { background: #fff; } html:not(.js) .checks i::after { t
 
 /* Website card: photo panel with the browser mockup floating over it */
 .bento__card--web .svc-media { flex: 0 0 56%; align-self: stretch; position: relative; margin: -38px -38px 0 0; min-height: 420px; }
-.bento__card--web .ph--web { position: absolute; inset: 0 0 0 8%; border-radius: 0 28px 0 0; }
-.bento__card--web .ph--web img { object-position: 70% 40%; }
+.bento__card--web .ph--web { position: absolute; inset: 0; border-radius: 0 28px 0 0; }
+.bento__card--web .ph--web img { object-position: 50% 50%; }
+.svc-chip { position: absolute; left: 22px; bottom: 22px; z-index: 2; font-size: 12.5px; font-weight: 700; color: #fff; background: rgba(16, 22, 58, .9);
+  padding: 11px 16px; border-radius: 14px; box-shadow: 0 16px 30px -12px rgba(0,0,0,.45); backdrop-filter: blur(8px); }
 .bento__card--web .ph--web::before { z-index: 1; }
 .ph--web.is-missing::after { top: 16px; bottom: auto; text-align: right; }
 .bento__card--web .svc-media .browser { position: absolute; left: 0; bottom: 0; width: 60%; margin: 0; border-radius: 18px 18px 0 0; border-right: 1px solid #e3e6f0; z-index: 2; }
@@ -597,7 +601,7 @@ html:not(.js) .checks i { background: #fff; } html:not(.js) .checks i::after { t
 .bento__card--web .bento__copy { flex: 1; }
 
 /* SEO card: photo banner across the top */
-.ph--top { margin: -38px -38px 0; height: 190px; }
+.ph--top { margin: -38px -38px 0; height: 230px; flex: none; }
 .ph--top::after { }
 .bento__card--seo .ph--top img { filter: saturate(.9); }
 .bento__card--seo .ph--top { -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
@@ -680,7 +684,7 @@ html:not(.js) .checks i { background: #fff; } html:not(.js) .checks i::after { t
   .testis { grid-template-columns: 1fr; }
 }
 @media (max-width: 900px) {
-  .bento__card--web .svc-media { margin: 10px -28px 0; min-height: 470px; flex: none; }
+  .bento__card--web .svc-media { margin: 10px -28px 0; min-height: 0; aspect-ratio: 3 / 2; flex: none; }
   .bento__card--web .svc-media .browser { transform: none; }
   .bento__card--web .ph--web { inset: 0 0 0 0; border-radius: 0; }
   .bento__card--web .svc-media .browser { left: 20px; width: calc(100% - 40px); }
@@ -746,7 +750,7 @@ html:not(.js) .checks i { background: #fff; } html:not(.js) .checks i::after { t
   .bento__card--web { flex-direction: column; align-items: stretch; gap: 26px; }
   .bento__card--web .bento__copy { padding-bottom: 0; }
   .bento__card--web .browser { flex: none; margin-left: 0; }
-  .bento__card--care { flex-direction: column; align-items: stretch; }
+  .care__row { flex-direction: column; align-items: stretch; }
   .checks { width: 100%; }
   .hero__inner { grid-template-columns: 1fr; gap: 30px; }
   .hero__visual { height: 600px; max-width: 520px; width: 100%; margin-inline: auto; }
@@ -762,7 +766,7 @@ html:not(.js) .checks i { background: #fff; } html:not(.js) .checks i::after { t
   .nav__burger { display: block; }
   .pains__grid, .services__grid { grid-template-columns: 1fr; }
   .bento__card--web, .bento__card--seo, .bento__card--care { grid-column: 1 / -1; grid-row: auto; }
-  .bento__card--care { flex-direction: column; align-items: stretch; }
+  .care__row { flex-direction: column; align-items: stretch; }
   .checks { width: 100%; }
   .footer__inner { grid-template-columns: 1fr 1fr; }
   .footer__brand { grid-column: 1 / -1; }
