@@ -217,102 +217,136 @@ def related(href, tag, title, text, img, alt):
 
 AUS_FAQ=('Do you work with plumbers outside Australia?','No. We work only with plumbing businesses in Australia, and we keep Australian (Perth) business hours so your audit video, calls and reports land in your workday.')
 
-# ======================= PLUMBER WEBSITE DESIGN =======================
-web_faq=[
- ('How fast can my new website be live?','Your website can be live in 7–10 days. We build it on staging first, and it only goes live once you have approved it.'),
- ('What pages does a plumber website include?','Every page has click-to-call and a quote form. You get service pages for the work you do (blocked drains, hot water, burst pipes, gas fitting), suburb pages for the areas you serve, and a reviews section.'),
- ('Do I own my website?','Yes. Your domain, your website, your content — all in your name. If you ever leave, everything goes with you.'),
- ("I'm not technical. What do you need from me?","Your logo (if you have one), photos of your work, your service list and service area, and one 30-minute call. We handle the rest and explain everything in plain language."),
- ('Do you only work with plumbers?','Plumbers are our focus, and we also build the same system for air conditioning and heating companies — many plumbing companies run both licences, and one website can carry both sets of service pages.'),
- ('What does the free audit include?','A check of your website speed and mobile experience, your Google Business Profile, your visibility for your main services and suburbs, and a short video with fixes ranked by impact. Delivered within 2 business days.'),
- AUS_FAQ,
-]
-web_body=page_hero('Plumber Website Design','Plumber Website Design · Australia',
- 'Plumber website design in Australia, <span class="o">built to bring calls.</span>',
- 'Fast, mobile-first WordPress websites for plumbing businesses across Australia — click-to-call on every page, service and suburb pages, quote forms and reviews. Live in 7–10 days.',
- CTA_BTNS+'<a class="btn btn--ghost btn--lg magnetic" href="#included">See what’s included</a>',
- 'assets/img/services/plumber-website-design-australia.jpg','Mobile-first plumber website design for an Australian plumbing business, shown on desktop and phone','📞 Click-to-call on every page',1400,933)+f'''
-    <section class="section prose-sec light">
-      <div class="container prose-grid">
-        <div>
-          <p class="eyebrow reveal-up"><span class="dot"></span> The problem</p>
-          <h2 class="h2 split">Visits are nice. <span class="o">Calls pay the bills.</span></h2>
-        </div>
-        <div class="prose reveal-up">
-          <p>Plenty of plumbing websites get visits while the phone stays quiet. Usually the problem isn’t your work. It’s that Google can’t see you properly, and your website doesn’t make calling easy.</p>
-          <p>A plumber website should do one job: turn a “plumber near me” search into a booked job. That means a site that loads fast on a phone, shows the exact service the customer needs, proves you work in their suburb, and puts a call button under their thumb on every page.</p>
-          <p>That is what we build for plumbing businesses across Australia — on WordPress, so it is easy to update and fully yours.</p>
+# ======================= shared bits for service pages =======================
+def pkg(text, ticks):
+    lis=''.join(f'<li>{t}</li>' for t in ticks)
+    return f'''    <section class="section packages light" id="pricing">
+      <div class="container">
+        <div class="pkg dark">
+          <div class="pkg__glow" aria-hidden="true"></div>
+          <p class="eyebrow"><span class="dot"></span> Pricing</p>
+          <h2 class="h2">One fixed price. <span class="o">No surprises.</span></h2>
+          <p class="pkg__text">{text}</p>
+          <ul class="pkg__ticks">{lis}</ul>
+          <a href="../contact/" class="btn btn--flame btn--lg magnetic">Get my fixed quote <span class="btn__arrow">→</span></a>
         </div>
       </div>
     </section>
+'''
 
+def faq_section(title_html, items):
+    return f'''    <section class="section faq light" id="faq">
+      <div class="container faq__wrap">
+        <div>
+          <p class="eyebrow reveal-up"><span class="dot"></span> FAQ</p>
+          <h2 class="h2 split">{title_html}</h2>
+        </div>
+        <div class="faq__list">
+{faq_html(items)}
+        </div>
+      </div>
+    </section>
+'''
+
+def process(title_html, items, after=''):
+    return f'''    <section class="section process light" id="how-it-works">
+      <div class="container process__wrap">
+        <div class="process__aside">
+          <p class="eyebrow reveal-up"><span class="dot"></span> How it works</p>
+          <h2 class="h2 split">{title_html}</h2>
+          {after}
+          <a href="../contact/" class="btn btn--flame magnetic reveal-up">Start with the free audit <span class="btn__arrow">→</span></a>
+        </div>
+{steps(items)}
+      </div>
+    </section>
+'''
+
+def intro_sec(eyebrow, title_html, paras):
+    ps=''.join(f'\n          <p>{p}</p>' for p in paras)
+    return f'''    <section class="section prose-sec light">
+      <div class="container prose-grid">
+        <div>
+          <p class="eyebrow reveal-up"><span class="dot"></span> {eyebrow}</p>
+          <h2 class="h2 split">{title_html}</h2>
+        </div>
+        <div class="prose reveal-up">{ps}
+        </div>
+      </div>
+    </section>
+'''
+
+HERO_BTNS=CTA_BTNS+'<a class="btn btn--ghost btn--lg magnetic" href="#" data-whatsapp>WhatsApp us</a>'
+PRICING_FALLBACK_WEB='Every plumbing business is different, so we quote one fixed price after your free audit — no surprises. Founder pricing is available for our first three clients.'
+PRICING_FALLBACK_SEO='Local SEO is priced after your free audit, based on your suburbs and competition — one fixed monthly quote, no surprises. Founder pricing is available for our first three clients.'
+
+# ======================= PLUMBER WEBSITE DESIGN =======================
+web_faq=[
+ ('How much does a plumber website cost in Australia?', PRICING_FALLBACK_WEB),
+ ('I already have a website. Can you rebuild it?','Yes — most of our work is rebuilds. We keep your domain and any content worth keeping, and fix the speed, mobile experience and call paths.'),
+ ('Do I need to write the content?','No. One 30-minute call gives us your services, suburbs and pricing approach; we write everything and you approve it.'),
+ ('What if I want to leave later?','The site, domain and content are yours. We hand over everything, no hostage situations.'),
+ ('Can the website also rank on Google Maps?','The website is half the system. Our Local SEO service handles your Google Business Profile, reviews and suburb rankings — see <a href="../local-seo-for-plumbers/">Local SEO for Plumbers</a>.'),
+ AUS_FAQ,
+]
+web_body=page_hero('Plumber Website Design','Websites for Australian plumbers',
+ 'Plumber Website Design <span class="o">in Australia</span>',
+ 'A plumbing website built to make the phone ring.',
+ HERO_BTNS,
+ 'assets/img/services/plumber-website-design-australia.jpg','Mobile-first plumber website design for an Australian plumbing business, shown on desktop and phone','📞 Live in 7–10 days',1400,933)+'\n'+intro_sec('Built for the 9pm burst pipe','The customer doesn’t read. <span class="o">They scan.</span>',[
+ 'When a pipe bursts at 9pm, your customer doesn’t read websites — they scan one. They look for a phone number they can tap, reviews they can trust, and proof you service their suburb.',
+ 'We build WordPress websites for Australian plumbers around exactly that moment: fast on mobile, clear on services, and impossible to miss the call button.'])+f'''
     <section class="section features light" id="included">
       <div class="container">
         <div class="section__head">
           <p class="eyebrow reveal-up"><span class="dot"></span> What’s included</p>
-          <h2 class="h2 split">Everything a plumber website <span class="o">needs to bring calls.</span></h2>
+          <h2 class="h2 split">Everything your website needs <span class="o">to make the phone ring.</span></h2>
         </div>
         <div class="feat-grid">
-{feat(I['phone'],'Click-to-call on every page','Customers on a phone can call you in one tap, from any page they land on.','feat--flame')}
-{feat(I['form'],'A quote form on every page','For jobs that can wait, a short form sends the details straight to you.')}
-{feat(I['pages'],'Service pages','Blocked drains, hot water, burst pipes, gas fitting — each service gets its own page.')}
-{feat(I['pin'],'Suburb pages','Pages for the suburbs you serve, so you show up when locals search.','feat--navy')}
-{feat(I['star'],'A reviews section','Your Google reviews on your site, so new customers see why others chose you.')}
-{feat(I['bolt'],'Fast, mobile-first WordPress','Built for phones first, where customers search when something is leaking.')}
-{feat(I['eye'],'Built on staging, approved by you','You see the finished site and approve it before it goes live.')}
-{feat(I['key'],'You own everything','Your domain, website and content are all in your name. No lock-in.')}
+{feat(I['phone'],'Mobile-first design','Most “plumber near me” searches happen on a phone, often in a hurry. Every page loads fast and puts click-to-call within thumb reach.','feat--flame')}
+{feat(I['pages'],'Service pages that sell','Blocked drains, hot water systems, burst pipes, gas fitting, leak detection: one page per service with pricing guidance, your process, and FAQs.')}
+{feat(I['pin'],'Suburb pages','Pages for the suburbs you actually serve, with local content Google can rank: housing types, common faults, response areas.')}
+{feat(I['form'],'Quote form that reaches you instantly','Every enquiry lands in your inbox (and WhatsApp if you want it), with the customer’s suburb and job type included.','feat--navy')}
+{feat(I['star'],'Reviews section','Your best Google reviews displayed with names and suburbs, where they build trust at the decision moment.')}
+{feat(I['eye'],'Trust details done properly','Your licence numbers (in WA, your PL/GF numbers), insurance note, service areas and upfront-pricing message on every page.')}
+{feat(I['bolt'],'Basic on-page SEO','Titles, headings, image optimisation, internal links and LocalBusiness schema, so the site starts life ready to rank.')}
+{feat(I['key'],'You own everything','Domain, website and content in your name. No lock-in, ever.')}
         </div>
       </div>
     </section>
 
-    <section class="section searchband dark">
+    <section class="section searchband dark" id="pages">
       <div class="container searchband__inner">
         <div>
-          <p class="eyebrow reveal-up"><span class="dot"></span> Service + suburb pages</p>
-          <h2 class="h2 split">Pages that match <span class="o">how customers search.</span></h2>
-          <p class="searchband__text reveal-up">People don’t search for “plumber website”. They search for the job and the place: “blocked drain plumber” or “hot water repairs” plus their suburb. Separate service and suburb pages give Google a clear page to show for each of those searches.</p>
+          <p class="eyebrow reveal-up"><span class="dot"></span> Site structure</p>
+          <h2 class="h2 split">What pages should a <span class="o">plumbing website have?</span></h2>
+          <p class="searchband__text reveal-up">Home, one page per money service (blocked drains, hot water, burst pipes, gas, leak detection), suburb pages for your real service area, reviews, about with your licence details, and a contact page with tap-to-call. We build this structure for you — you approve it on staging before anything goes live.</p>
         </div>
-        <div class="chips reveal-up" aria-label="Example service pages">
-          <span>Blocked drains</span><span>Hot water</span><span>Burst pipes</span><span>Gas fitting</span><span>Your suburbs</span><span class="chips__alt">Air conditioning &amp; heating (if you hold both licences)</span>
-        </div>
+        <ol class="sitemap reveal-up" aria-label="Recommended plumbing website pages">
+          <li><b>Home</b><span>Click-to-call and quote form</span></li>
+          <li><b>Service pages</b><span>Blocked drains · Hot water · Burst pipes · Gas · Leak detection</span></li>
+          <li><b>Suburb pages</b><span>Your real service area</span></li>
+          <li><b>Reviews</b><span>Names and suburbs</span></li>
+          <li><b>About</b><span>Your licence details</span></li>
+          <li><b>Contact</b><span>Tap-to-call</span></li>
+        </ol>
       </div>
     </section>
 
-    <section class="section process light">
-      <div class="container process__wrap">
-        <div class="process__aside">
-          <p class="eyebrow reveal-up"><span class="dot"></span> How it works</p>
-          <h2 class="h2 split">From free audit <span class="o">to live in 7–10 days.</span></h2>
-          <a href="../contact/" class="btn btn--flame magnetic reveal-up">Start with the free audit <span class="btn__arrow">→</span></a>
-        </div>
-{steps([
- ('Free audit','We check your website and Google profile and send a short video with the fixes that would bring more calls, ranked by impact. Delivered within 2 business days. No obligation.'),
- ('One 30-minute call','You send your logo (if you have one), photos of your work, your service list and service area. We handle the rest, in plain language.'),
- ('Build on staging','We build or rebuild your site on staging. You approve it before it goes live.'),
- ('Live in 7–10 days','Your new website goes live with click-to-call, quote forms, service pages and suburb pages. Add Local SEO to bring more people to it.'),
-])}
-      </div>
-    </section>
-
-{PKG}
-    <section class="section faq light">
-      <div class="container faq__wrap">
-        <div>
-          <p class="eyebrow reveal-up"><span class="dot"></span> FAQ</p>
-          <h2 class="h2 split">Plumber website <span class="o">questions.</span></h2>
-        </div>
-        <div class="faq__list">
-{faq_html(web_faq)}
-        </div>
-      </div>
-    </section>
-
-{related('local-seo-for-plumbers/','Calls, not vanity rankings','Local SEO for Plumbers','A great website needs people to find it. Local SEO puts you in front of “plumber near me” and suburb searches on Google Maps across your service area.','assets/img/services/local-seo-for-plumbers-australia.jpg','Plumber showing in Google Maps local search results in Australia')}
-{cta('Ready for a website that <span class="o">brings calls?</span>','Get your free audit — delivered within 2 business days.')}'''
+{process('From free audit <span class="o">to live in 7–10 days.</span>',[
+ ('Free audit first','We check your current site (or your Google profile if you don’t have one) and show you exactly what we’d fix, including a quick check of who AI answers name in your suburb. No obligation.'),
+ ('Design on staging','You see the real site privately and approve it before anything goes live.'),
+ ('Content with you, not for you','Your services, suburbs, photos and licence details, written in plain Australian English.'),
+ ('Live in 7–10 days','From content approval. We test every page on mobile: call buttons, forms, speed.'),
+], after='<p class="process__note reveal-up"><b>Timeline:</b> most plumber websites go live in 7–10 days from content approval. Bigger sites (many suburbs/services) take a little longer — we’ll tell you the date before we start, not after.</p>')}
+{pkg(PRICING_FALLBACK_WEB,['You own your domain, website and content','Live in 7–10 days from content approval','Prices quoted in AUD'])}
+{faq_section('Plumber website <span class="o">questions.</span>', web_faq)}
+{related('local-seo-for-plumbers/','Be found first in your suburbs','Local SEO for Plumbers','The website is half the system. Local SEO handles your Google Business Profile, reviews and suburb rankings, so Google Maps sends people to a site built to turn them into calls.','assets/img/services/local-seo-for-plumbers-australia.jpg','Plumber showing in Google Maps local search results in Australia')}
+{cta('Not sure your current website is <span class="o">costing you calls?</span>','Get a free audit — we’ll show you, on video, the three fixes that matter most.')}'''
 
 web_schema=[
  {"@type":"Service","@id":f"{DOMAIN}/plumber-website-design/#service","name":"Plumber Website Design","serviceType":"Website design for plumbers",
-  "description":"Fast, mobile-first WordPress websites for Australian plumbing businesses with click-to-call on every page, quote forms, service and suburb pages and a reviews section. Live in 7–10 days.",
+  "description":"Fast, mobile-first WordPress websites for Australian plumbers with click-to-call on every page, service and suburb pages, quote forms and reviews. Live in 7–10 days from content approval.",
   "provider":{"@id":f"{DOMAIN}/#business"},"areaServed":{"@type":"Country","name":"Australia"},"audience":{"@type":"BusinessAudience","name":"Plumbing businesses in Australia"},
   "url":f"{DOMAIN}/plumber-website-design/"},
  crumbs_schema('Plumber Website Design','plumber-website-design/'),
@@ -320,42 +354,31 @@ web_schema=[
 
 # ======================= LOCAL SEO =======================
 seo_faq=[
- ('How fast will I see results from local SEO?','Google Maps improvements usually show in 4–8 weeks; suburb rankings build over 3–6 months. We report calls monthly so you can see progress.'),
- ('Do you lock me into a contract?',"No. Growth is month-to-month with no lock-in — we earn the renewal with calls. (Partner’s 6-month minimum exists only because your website build is included in the monthly price.)"),
- ('What do you report on each month?','Calls and quote forms, in numbers you can check — not vanity rankings.'),
- ('What is included in local SEO for plumbers?','Google Business Profile setup and optimisation, service and suburb pages, a simple system to collect more Google reviews, and a monthly calls report.'),
- ('Do you only work with plumbers?','Plumbers are our focus, and we also work with air conditioning and heating companies — many plumbing companies run both licences. The focus means we know how your customers search and what makes them call.'),
- ('What does the free audit include?','A check of your website speed and mobile experience, your Google Business Profile, your visibility for your main services and suburbs, and a short video with fixes ranked by impact. Delivered within 2 business days.'),
+ ('How much does SEO for plumbers cost in Australia?', PRICING_FALLBACK_SEO),
+ ('I get work from hipages. Why do I need this?','Keep hipages if it works — but every hipages lead is shared with competitors and paid for every time. Your Google presence is an asset you own: the calls keep coming without a per-lead fee.'),
+ ('How fast will I rank?','Google Maps improvements usually show in 4–8 weeks. Suburb pages build over 3–6 months. We report calls monthly so you can watch it happen.'),
+ ('Do you guarantee #1 rankings?','No honest SEO can guarantee a specific rank — Google decides. What we guarantee is the work and the reporting: Growth is month-to-month with no lock-in, so if the calls report doesn’t convince you, you can leave. (Partner’s 6-month minimum exists only because your website build is included in the monthly price.)'),
+ ('I don’t have a website yet.','Then start with our <a href="../plumber-website-design/">plumber website design</a> service — Local SEO works best when Maps sends people to a site built to convert them into calls.'),
  AUS_FAQ,
 ]
-seo_body=page_hero('Local SEO for Plumbers','Local SEO for Plumbers · Australia',
- 'Local SEO for plumbers in Australia, <span class="o">measured in calls.</span>',
- 'Google Business Profile optimisation, service and suburb pages, a reviews system and a monthly calls report — so more customers find you on Google Maps, and fewer jobs depend on shared hipages leads.',
- CTA_BTNS+'<a class="btn btn--ghost btn--lg magnetic" href="#included">See what’s included</a>',
+seo_body=page_hero('Local SEO for Plumbers','Google Maps &amp; SEO for Australian plumbers',
+ 'Local SEO for Plumbers <span class="o">in Australia</span>',
+ 'Be the plumber Google shows first in your suburbs.',
+ HERO_BTNS,
  'assets/img/services/local-seo-for-plumbers-australia.jpg','Plumber showing in Google Maps &quot;plumber near me&quot; local search results in Australia','📍 Calls, not vanity rankings',1400,933)+f'''
     <section class="stats dark" aria-label="Local search in numbers">
       <div class="container stats__grid">
-        <div class="stat"><div class="stat__num"><span data-count="22">0</span>k–<span data-count="49">0</span>k</div><p>“plumber near me” searches a month in Australia <small>(tool estimates vary)</small></p></div>
+        <div class="stat"><div class="stat__num"><span data-count="22">0</span>k–<span data-count="49">0</span>k</div><p>“plumber near me” searches a month in Australia <small>(estimates vary by tool)</small></p></div>
+        <div class="stat"><div class="stat__num"><span data-count="3">0</span><small> spots</small></div><p>in the Google Maps pack, which take most of those calls</p></div>
         <div class="stat"><div class="stat__num"><span data-count="4">0</span>–<span data-count="8">0</span><small> wks</small></div><p>When Google Maps improvements usually start to show</p></div>
-        <div class="stat"><div class="stat__num"><span data-count="3">0</span>–<span data-count="6">0</span><small> mths</small></div><p>For suburb rankings to build</p></div>
         <div class="stat"><div class="stat__num">No<small> lock-in</small></div><p>Growth is month-to-month</p></div>
       </div>
     </section>
 
-    <section class="section prose-sec light">
-      <div class="container prose-grid">
-        <div>
-          <p class="eyebrow reveal-up"><span class="dot"></span> Why local SEO</p>
-          <h2 class="h2 split">Stop sharing leads. <span class="o">Get the call first.</span></h2>
-        </div>
-        <div class="prose reveal-up">
-          <p>When you pay for leads on hipages, the same job often goes to three other plumbers too. Meanwhile, customers searching “plumber near me” on Google are ready to call someone right now — and the businesses at the top of Google Maps get those calls.</p>
-          <p>If a competitor with worse reviews shows above you on Google Maps, it usually isn’t because they do better work. It’s because Google understands their business better: a complete Google Business Profile, pages for each service and suburb, and a steady flow of reviews.</p>
-          <p>Local SEO fixes that, for plumbing businesses across Australia. The goal isn’t a ranking screenshot. It’s more calls and quote forms, reported every month in numbers you can check.</p>
-        </div>
-      </div>
-    </section>
-
+{intro_sec('Why local SEO','Get into the top three. <span class="o">Stop sharing leads.</span>',[
+ '“Plumber near me” is searched roughly 22,000–49,000 times a month in Australia (estimates vary by tool: ~47,500, SE Ranking, Oct 2026; 49,500, Google Keyword Planner, Jul 2026).',
+ 'The three businesses in the Google Maps pack take most of those calls — everyone else shares what’s left, or pays hipages $30–$80 per shared lead.',
+ 'Local SEO is how you become one of those three: the right Google profile, pages for every service and suburb, and a review profile that makes choosing you easy.'])}
     <section class="section features light" id="included">
       <div class="container">
         <div class="section__head">
@@ -363,54 +386,67 @@ seo_body=page_hero('Local SEO for Plumbers','Local SEO for Plumbers · Australia
           <h2 class="h2 split">Local SEO built <span class="o">for plumbing businesses.</span></h2>
         </div>
         <div class="feat-grid feat-grid--3">
-{feat(I['store'],'Google Business Profile setup and optimisation','Your profile set up properly and kept complete, so Google Maps shows the right services, areas and hours.','feat--navy')}
-{feat(I['pages'],'Service pages','A page for each job you want more of — blocked drains, hot water, burst pipes, gas fitting.')}
-{feat(I['pin'],'Suburb pages','Pages for the suburbs you serve, so you appear in local searches across your service area.')}
-{feat(I['star'],'A simple reviews system','An easy way to ask happy customers for a Google review, so your reviews keep growing.','feat--flame')}
-{feat(I['chart'],'Monthly calls report','Calls and quote forms each month, in numbers you can check — not vanity rankings.')}
-{feat(I['chat'],'Plain-language updates','No jargon. You run jobs; we explain what we did and what it brought in.')}
+{feat(I['store'],'Google Business Profile optimisation','Correct primary category, every service listed, real service areas, fresh photos, posts and Q&amp;A. This profile is your shopfront on Maps; we make it complete and active.','feat--navy')}
+{feat(I['pin'],'Service + suburb pages','“[service] [suburb]” pages (blocked drains Joondalup, hot water Baldivis) with genuine local content, added month by month where search demand is highest.')}
+{feat(I['star'],'Reviews system','A simple same-day SMS + QR-card process so happy customers actually leave Google reviews, plus replies to every review within 48 hours.','feat--flame')}
+{feat(I['form'],'Consistent listings (citations)','Your name, phone and website identical across Google, Apple Maps, Yellow Pages, True Local, Word of Mouth and hipages, so Google trusts your business details everywhere.')}
+{feat(I['pages'],'Local authority building','Supplier installer pages, community sponsorships and local mentions that strengthen your prominence suburb by suburb.')}
+{feat(I['chart'],'Monthly calls report','One page, plain English: calls from your Google profile, calls from your website, quote forms, review growth, and what we did. Numbers you can check against your own phone.')}
         </div>
       </div>
     </section>
 
-    <section class="section timeline light">
-      <div class="container">
-        <div class="section__head">
-          <p class="eyebrow reveal-up"><span class="dot"></span> What to expect</p>
-          <h2 class="h2 split">Honest timelines, <span class="o">not overnight promises.</span></h2>
-        </div>
-        <div class="tl">
-          <div class="tl__item reveal-card"><span class="tl__when">Within 2 business days</span><h3>Free audit</h3><p>A short video of your website and Google presence, with fixes ranked by impact.</p></div>
-          <div class="tl__item reveal-card"><span class="tl__when">7–10 days</span><h3>Website live</h3><p>If you need a new site, it goes live with service and suburb pages built in.</p></div>
-          <div class="tl__item tl__item--hl reveal-card"><span class="tl__when">4–8 weeks</span><h3>Google Maps</h3><p>Google Maps improvements usually start to show.</p></div>
-          <div class="tl__item reveal-card"><span class="tl__when">3–6 months</span><h3>Suburb rankings</h3><p>Rankings for your services and suburbs build over time.</p></div>
-        </div>
-      </div>
-    </section>
-
-{PKG}
-    <section class="section faq light">
-      <div class="container faq__wrap">
+    <section class="section monthly light" id="every-month">
+      <div class="container monthly__inner">
         <div>
-          <p class="eyebrow reveal-up"><span class="dot"></span> FAQ</p>
-          <h2 class="h2 split">Local SEO <span class="o">questions.</span></h2>
+          <p class="eyebrow reveal-up"><span class="dot"></span> Growth plan</p>
+          <h2 class="h2 split">What you get <span class="o">every month.</span></h2>
+          <p class="monthly__note reveal-up">AI-answers check: who ChatGPT and Google AI name in your suburbs — check plus content fixes, no ranking promises.</p>
         </div>
-        <div class="faq__list">
-{faq_html(seo_faq)}
+        <ul class="monthly__list">
+          <li class="reveal-card">New or improved suburb/service pages by demand</li>
+          <li class="reveal-card">Review-system follow-up and replies</li>
+          <li class="reveal-card">Google profile posts and photo updates</li>
+          <li class="reveal-card">Listing checks</li>
+          <li class="reveal-card">An AI-answers check for your suburbs</li>
+          <li class="reveal-card">Your one-page calls report</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section searchband dark" id="perth">
+      <div class="container searchband__inner">
+        <div>
+          <p class="eyebrow reveal-up"><span class="dot"></span> Perth</p>
+          <h2 class="h2 split">Serving Perth plumbers <span class="o">(remote-first, Perth hours).</span></h2>
+          <p class="searchband__text reveal-up">We work remotely and keep Perth business hours, so your audit video, calls and reports land in your workday — not overnight. For Perth clients we build suburb pages around real corridors and display WA plumbing and gas licence numbers the way WA customers expect. No fake Perth office — just plumber-only depth, in your timezone.</p>
+        </div>
+        <div class="corridors reveal-up">
+          <div class="corridor"><span class="corridor__dir">North</span><div class="chips"><span>Joondalup</span><span>Clarkson</span><span>Yanchep</span></div></div>
+          <div class="corridor"><span class="corridor__dir">South</span><div class="chips"><span>Baldivis</span><span>Rockingham</span><span>Mandurah</span></div></div>
         </div>
       </div>
     </section>
 
-{related('plumber-website-design/','Live in 7–10 days','Plumber Website Design','Local SEO brings people to your site; your website turns them into calls. Fast, mobile-first WordPress with click-to-call on every page.','assets/img/services/plumber-website-design-australia.jpg','Plumber website design for an Australian plumbing business')}
-{cta('Ready for more calls from Google — <span class="o">and fewer shared hipages leads?</span>','Get your free audit.')}'''
+{process('From audit <span class="o">to more calls.</span>',[
+ ('Free audit','We check your Maps visibility for your main services and suburbs and record a short video of the gaps. No obligation.'),
+ ('Month 1: foundations','Profile fixed, listings cleaned, review system live, first suburb pages published.'),
+ ('Months 2–4: growth','More suburb pages by demand, steady reviews, local links. Maps movement typically starts showing in 4–8 weeks; suburb rankings build over 3–6 months.'),
+ ('Every month: proof','The calls report. If the phone isn’t ringing more, you’ll see it in the same numbers we do.'),
+])}
+{pkg(PRICING_FALLBACK_SEO,['Growth is month-to-month, no lock-in','One fixed monthly quote','Prices quoted in AUD'])}
+{faq_section('Local SEO <span class="o">questions.</span>', seo_faq)}
+{related('plumber-website-design/','Live in 7–10 days','Plumber Website Design','Local SEO works best when Maps sends people to a site built to convert them into calls. Fast, mobile-first WordPress with click-to-call on every page.','assets/img/services/plumber-website-design-australia.jpg','Plumber website design for an Australian plumbing business')}
+{cta('Want to see where you stand <span class="o">on Google Maps right now?</span>','Get a free audit video — three findings, three fixes, no pressure.')}'''
 
 seo_schema=[
- {"@type":"Service","@id":f"{DOMAIN}/local-seo-for-plumbers/#service","name":"Local SEO for Plumbers","serviceType":"Local search engine optimisation for plumbers",
-  "description":"Google Business Profile optimisation, service and suburb pages, a reviews system and monthly calls reporting for plumbing businesses in Australia.",
+ {"@type":"Service","@id":f"{DOMAIN}/local-seo-for-plumbers/#service","name":"Local SEO for Plumbers","serviceType":"Local SEO for plumbers",
+  "description":"Google Business Profile optimisation, service and suburb pages, review systems, consistent listings and monthly calls reporting for plumbing businesses in Australia.",
   "provider":{"@id":f"{DOMAIN}/#business"},"areaServed":{"@type":"Country","name":"Australia"},"audience":{"@type":"BusinessAudience","name":"Plumbing businesses in Australia"},
   "url":f"{DOMAIN}/local-seo-for-plumbers/"},
  crumbs_schema('Local SEO for Plumbers','local-seo-for-plumbers/'),
  faq_schema(seo_faq)]
+
 
 # ======================= ABOUT =======================
 why_tbl=idx[idx.index('        <div class="why__table"'):idx.index('        <div class="why__cta')]
