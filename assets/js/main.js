@@ -389,6 +389,9 @@
     // Packages glow breathes as it enters
     gsap.from(".pkg__glow", { scale: .4, opacity: 0, ease: "none", scrollTrigger: { trigger: ".pkg", start: "top 90%", end: "top 30%", scrub: true } });
 
+    // CTA photo drifts slowly behind the overlay
+    gsap.fromTo(".cta__bg img", { yPercent: -6 }, { yPercent: 6, ease: "none", scrollTrigger: { trigger: ".cta", start: "top bottom", end: "bottom top", scrub: true } });
+
     // CTA rings scale with scroll
     gsap.from(".cta__rings", { scale: .6, ease: "none", scrollTrigger: { trigger: ".cta", start: "top bottom", end: "center center", scrub: true } });
 

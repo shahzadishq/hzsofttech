@@ -42,6 +42,7 @@ Stock photos from Unsplash (free under the Unsplash License, no attribution requ
 | `assets/img/services/local-seo.jpg` | Local SEO card banner | unsplash.com/photos/N6e9cnOMXEk |
 | `assets/img/services/care-plan.jpg` | Care Plan card (duotone) | unsplash.com/photos/HLFa02aYfRg |
 | `assets/img/about-workspace.jpg` | About photo, until Rao's real photo is added | unsplash.com/photos/JO_S6ewBqAk |
+| `assets/img/cta-marketing.jpg` | Final CTA background (under a navy overlay) | unsplash.com/photos/hpjSkU2UYSU |
 
 **Rao's photo:** add `assets/img/rao.jpg` (portrait 4:5). It replaces the workspace photo automatically. Don't use a stock photo of a person here: visitors would take it as Rao.
 
